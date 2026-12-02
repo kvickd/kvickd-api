@@ -1,0 +1,57 @@
+name: Update OpenAPI spec
+
+# Fetches the published spec once a day and commits it only when it has changed.
+# Uses only the built-in GITHUB_TOKEN. No other secrets.
+
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-spec
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Fetch and validate the spec
+        run: |
+          set -euo pipefail
+          curl -fsS --retry 3 --max-time 60 -o "$RUNNER_TEMP/openapi.json" \
+            https://api.kvickd.com/api/v1/openapi.json
+          python3 - "$RUNNER_TEMP/openapi.json" <<'PY'
+          import json
+          import sys
+
+          with open(sys.argv[1], encoding="utf-8") as f:
+              spec = json.load(f)
+          if not str(spec.get("openapi", "")).startswith("3."):
+              sys.exit("Not an OpenAPI 3 document")
+          if len(spec.get("paths") or {}) < 100:
+              sys.exit("Too few paths, refusing to replace the spec")
+          with open("openapi.json", "w", encoding="utf-8", newline="\n") as f:
+              json.dump(spec, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+          PY
+
+      - name: Commit if changed
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- openapi.json; then
+            echo "The spec has not changed."
+            exit 0
+          fi
+          git config user.name "Kvickd"
+          git config user.email "hello@kvickd.com"
+          git add openapi.json
+          git commit -m "Update OpenAPI spec"
+          git push
