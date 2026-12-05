@@ -10780,7 +10780,7 @@
           "Anläggningstillgångar"
         ],
         "summary": "Registrera anläggningstillgång",
-        "description": "Registrera en anläggningstillgång (K2, linjär helavskrivning). useful_life_months måste vara ≥ 1 utom för mark (asset_type LAND) som inte skrivs av. Med book_acquisition=true bokförs anskaffningen direkt (D tillgångskonto / K funding_account, default 1930). Kräver behörigheten 'book'. Argument: orgnr, name, acquired (YYYY-MM-DD), cost_ore, useful_life_months, gl_account (tillgångskonto 1000-1299, BAS 2026: t.ex. 1220 inventarier, 1224 datorer eller 1226 bilar), accum_depr_account (ackumulerade avskrivningar, kontot i samma grupp som slutar på 9, t.ex. 1229), depr_expense_account (avskrivningskostnad 7800-7899, t.ex. 7832); valfritt residual_ore, asset_type (EQUIPMENT|BUILDING|LAND|OTHER), notes, book_acquisition, funding_account, depreciation_start (YYYY-MM-DD, om avskrivning börjar senare än acquired), opening_accumulated_ore (ingående ack. avskrivning vid import), document_id (kopplat underlag/inköpsfaktura).",
+        "description": "Registrera en anläggningstillgång (K2, linjär helavskrivning). useful_life_months måste vara ≥ 1 utom för mark (asset_type LAND) som inte skrivs av. Med book_acquisition=true bokförs anskaffningen direkt (D tillgångskonto, D 2640 ingående moms med vat_ore om momsen får dras av / K funding_account, default 1930, på cost_ore + vat_ore). cost_ore är anskaffningsvärdet utan avdragsgill moms. Kräver behörigheten 'book'. Argument: orgnr, name, acquired (YYYY-MM-DD), cost_ore, useful_life_months, gl_account (tillgångskonto 1000-1299, BAS 2026: t.ex. 1220 inventarier, 1224 datorer eller 1226 bilar), accum_depr_account (ackumulerade avskrivningar, kontot i samma grupp som slutar på 9, t.ex. 1229), depr_expense_account (avskrivningskostnad 7800-7899, t.ex. 7832); valfritt residual_ore, asset_type (EQUIPMENT|BUILDING|LAND|OTHER), notes, book_acquisition, funding_account, vat_ore, depreciation_start (YYYY-MM-DD, om avskrivning börjar senare än acquired), opening_accumulated_ore (ingående ack. avskrivning vid import), document_id (kopplat underlag/inköpsfaktura).",
         "x-kvickd-read-only": false,
         "x-kvickd-mcp-tool": "create_fixed_asset",
         "responses": {
@@ -10999,6 +10999,11 @@
                     ],
                     "default": null,
                     "title": "Document Id"
+                  },
+                  "vat_ore": {
+                    "default": 0,
+                    "title": "Vat Ore",
+                    "type": "integer"
                   }
                 },
                 "required": [
@@ -11191,7 +11196,7 @@
           "Verktyg (som MCP)"
         ],
         "summary": "Registrera anläggningstillgång",
-        "description": "Registrera en anläggningstillgång (K2, linjär helavskrivning). useful_life_months måste vara ≥ 1 utom för mark (asset_type LAND) som inte skrivs av. Med book_acquisition=true bokförs anskaffningen direkt (D tillgångskonto / K funding_account, default 1930). Kräver behörigheten 'book'. Argument: orgnr, name, acquired (YYYY-MM-DD), cost_ore, useful_life_months, gl_account (tillgångskonto 1000-1299, BAS 2026: t.ex. 1220 inventarier, 1224 datorer eller 1226 bilar), accum_depr_account (ackumulerade avskrivningar, kontot i samma grupp som slutar på 9, t.ex. 1229), depr_expense_account (avskrivningskostnad 7800-7899, t.ex. 7832); valfritt residual_ore, asset_type (EQUIPMENT|BUILDING|LAND|OTHER), notes, book_acquisition, funding_account, depreciation_start (YYYY-MM-DD, om avskrivning börjar senare än acquired), opening_accumulated_ore (ingående ack. avskrivning vid import), document_id (kopplat underlag/inköpsfaktura).",
+        "description": "Registrera en anläggningstillgång (K2, linjär helavskrivning). useful_life_months måste vara ≥ 1 utom för mark (asset_type LAND) som inte skrivs av. Med book_acquisition=true bokförs anskaffningen direkt (D tillgångskonto, D 2640 ingående moms med vat_ore om momsen får dras av / K funding_account, default 1930, på cost_ore + vat_ore). cost_ore är anskaffningsvärdet utan avdragsgill moms. Kräver behörigheten 'book'. Argument: orgnr, name, acquired (YYYY-MM-DD), cost_ore, useful_life_months, gl_account (tillgångskonto 1000-1299, BAS 2026: t.ex. 1220 inventarier, 1224 datorer eller 1226 bilar), accum_depr_account (ackumulerade avskrivningar, kontot i samma grupp som slutar på 9, t.ex. 1229), depr_expense_account (avskrivningskostnad 7800-7899, t.ex. 7832); valfritt residual_ore, asset_type (EQUIPMENT|BUILDING|LAND|OTHER), notes, book_acquisition, funding_account, vat_ore, depreciation_start (YYYY-MM-DD, om avskrivning börjar senare än acquired), opening_accumulated_ore (ingående ack. avskrivning vid import), document_id (kopplat underlag/inköpsfaktura).",
         "x-kvickd-read-only": false,
         "parameters": [
           {
@@ -11304,6 +11309,11 @@
                     ],
                     "default": null,
                     "title": "Document Id"
+                  },
+                  "vat_ore": {
+                    "default": 0,
+                    "title": "Vat Ore",
+                    "type": "integer"
                   }
                 },
                 "required": [
@@ -45044,7 +45054,7 @@
           "Kundfakturor"
         ],
         "summary": "Bokför kundinbetalning",
-        "description": "Bokför en INbetalning på en kundfaktura (D likvidkonto / K 1510). På en kreditfaktura bokförs i stället en återbetalning till kunden av det som inte kvittats mot originalet (D 1510 / K likvidkonto); amount_ore anges positivt. Betalar kunden mer än saldot går överskottet först till påminnelseavgift (3990) och dröjsmålsränta (8313) enligt den senaste påminnelsen, och resten blir en skuld till kunden (status_label Att återbetala). Den återbetalas med samma verktyg och ett POSITIVT amount_ore, som för en kreditfaktura (D 1510 / K likvidkonto). KODEN postar. Kräver scope book; bokföringstaket får inte överstigas. Argument: orgnr, invoice_id, pay_date (YYYY-MM-DD, inte före fakturadatumet), amount_ore; valfritt bank_account (likvidkonto 1900-1999 som debiteras, default 1930). Med kontantmetoden (method=kontant på fakturan) bokförs i stället likvidkontot mot fakturans intäkts- och momskonton i proportion till betalningen, och resten av en överbetalning blir förskott från kunden (2420). Återbetalningen av ett sådant förskott bokförs D 2420 / K likvidkonto.",
+        "description": "Bokför en INbetalning på en kundfaktura (D likvidkonto / K 1510). På en kreditfaktura bokförs i stället en återbetalning till kunden av det som inte kvittats mot originalet (D 1510 / K likvidkonto); amount_ore anges positivt. Betalar kunden mer än saldot går överskottet först till påminnelseavgift (3990) och dröjsmålsränta (8313) enligt den senaste påminnelsen, och resten blir en skuld till kunden (status_label Att återbetala). Den återbetalas med samma verktyg och ett POSITIVT amount_ore, som för en kreditfaktura (D 1510 / K likvidkonto). KODEN postar. Kräver scope book; bokföringstaket får inte överstigas. Argument: orgnr, invoice_id, pay_date (YYYY-MM-DD, inte före fakturadatumet), amount_ore; valfritt bank_account (likvidkonto 1900-1999 som debiteras, default 1930) och settle=true när betalningen slutreglerar fakturan trots en liten skillnad (högst 100 kr, t.ex. en öresdifferens): skillnaden bokförs på 3740 Öres- och kronutjämning och fakturan blir slutbetald. Med settle=true och amount_ore 0 skrivs ett restbelopp som redan ligger kvar av. Fråga användaren innan du slutreglerar. Med kontantmetoden (method=kontant på fakturan) bokförs i stället likvidkontot mot fakturans intäkts- och momskonton i proportion till betalningen, och resten av en överbetalning blir förskott från kunden (2420). Återbetalningen av ett sådant förskott bokförs D 2420 / K likvidkonto.",
         "x-kvickd-read-only": false,
         "x-kvickd-mcp-tool": "register_customer_payment",
         "responses": {
@@ -45194,6 +45204,11 @@
                     ],
                     "default": null,
                     "title": "Bank Account"
+                  },
+                  "settle": {
+                    "default": false,
+                    "title": "Settle",
+                    "type": "boolean"
                   }
                 },
                 "required": [
@@ -45246,7 +45261,7 @@
           "Verktyg (som MCP)"
         ],
         "summary": "Bokför kundinbetalning",
-        "description": "Bokför en INbetalning på en kundfaktura (D likvidkonto / K 1510). På en kreditfaktura bokförs i stället en återbetalning till kunden av det som inte kvittats mot originalet (D 1510 / K likvidkonto); amount_ore anges positivt. Betalar kunden mer än saldot går överskottet först till påminnelseavgift (3990) och dröjsmålsränta (8313) enligt den senaste påminnelsen, och resten blir en skuld till kunden (status_label Att återbetala). Den återbetalas med samma verktyg och ett POSITIVT amount_ore, som för en kreditfaktura (D 1510 / K likvidkonto). KODEN postar. Kräver scope book; bokföringstaket får inte överstigas. Argument: orgnr, invoice_id, pay_date (YYYY-MM-DD, inte före fakturadatumet), amount_ore; valfritt bank_account (likvidkonto 1900-1999 som debiteras, default 1930). Med kontantmetoden (method=kontant på fakturan) bokförs i stället likvidkontot mot fakturans intäkts- och momskonton i proportion till betalningen, och resten av en överbetalning blir förskott från kunden (2420). Återbetalningen av ett sådant förskott bokförs D 2420 / K likvidkonto.",
+        "description": "Bokför en INbetalning på en kundfaktura (D likvidkonto / K 1510). På en kreditfaktura bokförs i stället en återbetalning till kunden av det som inte kvittats mot originalet (D 1510 / K likvidkonto); amount_ore anges positivt. Betalar kunden mer än saldot går överskottet först till påminnelseavgift (3990) och dröjsmålsränta (8313) enligt den senaste påminnelsen, och resten blir en skuld till kunden (status_label Att återbetala). Den återbetalas med samma verktyg och ett POSITIVT amount_ore, som för en kreditfaktura (D 1510 / K likvidkonto). KODEN postar. Kräver scope book; bokföringstaket får inte överstigas. Argument: orgnr, invoice_id, pay_date (YYYY-MM-DD, inte före fakturadatumet), amount_ore; valfritt bank_account (likvidkonto 1900-1999 som debiteras, default 1930) och settle=true när betalningen slutreglerar fakturan trots en liten skillnad (högst 100 kr, t.ex. en öresdifferens): skillnaden bokförs på 3740 Öres- och kronutjämning och fakturan blir slutbetald. Med settle=true och amount_ore 0 skrivs ett restbelopp som redan ligger kvar av. Fråga användaren innan du slutreglerar. Med kontantmetoden (method=kontant på fakturan) bokförs i stället likvidkontot mot fakturans intäkts- och momskonton i proportion till betalningen, och resten av en överbetalning blir förskott från kunden (2420). Återbetalningen av ett sådant förskott bokförs D 2420 / K likvidkonto.",
         "x-kvickd-read-only": false,
         "parameters": [
           {
@@ -45294,6 +45309,11 @@
                     ],
                     "default": null,
                     "title": "Bank Account"
+                  },
+                  "settle": {
+                    "default": false,
+                    "title": "Settle",
+                    "type": "boolean"
                   }
                 },
                 "required": [
