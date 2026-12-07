@@ -46,6 +46,9 @@
       "name": "Bokföring och huvudbok"
     },
     {
+      "name": "Bank"
+    },
+    {
       "name": "Kundfakturor"
     },
     {
@@ -4729,6 +4732,455 @@
                   "voucher_id"
                 ],
                 "title": "attach_underlagArguments",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/companies/{orgnr}/bank-transactions/{transaction_id}/book": {
+      "post": {
+        "operationId": "book_bank_transaction",
+        "tags": [
+          "Bank"
+        ],
+        "summary": "Bokför banktransaktion",
+        "description": "Bokför en banktransaktion med ett nytt verifikat och kopplar det till transaktionen. Kvickd lägger själv bankraden (bankkontots bokföringskonto, t.ex. 1930, med transaktionens belopp och datum); du anger motkontot, och momssatsen om det finns moms (för utgifter ingående moms 2640, för intäkter utgående moms efter sats), eller egna motrader (lines) som tillsammans tar ut bankraden. Använd för kortköp, avgifter, Swish och annat utan faktura i Kvickd; för en obetald kund- eller leverantörsfaktura, använd register_invoice_payment_from_bank, och när det redan finns ett verifikat, link_bank_transaction. Följ bolagets instruktioner och book_hint från list_bank_transactions, och bekräfta konto och moms med användaren innan du bokför. Väntande transaktioner kan inte bokföras. Returnerar verifikatet (id och V-nummer).",
+        "x-kvickd-read-only": false,
+        "x-kvickd-mcp-tool": "book_bank_transaction",
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "counter_account": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Motkontot, t.ex. 5420 (programvaror) eller 6570 (bankkostnader). Behövs om lines inte anges.",
+                    "title": "Counter Account"
+                  },
+                  "vat_rate": {
+                    "default": 0,
+                    "description": "Momssats i procent: 0, 6, 12 eller 25. Beloppet delas upp i netto och moms.",
+                    "title": "Vat Rate",
+                    "type": "integer"
+                  },
+                  "text": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Valfritt: verifikatets text. Utelämna för motpart och meddelande från banken.",
+                    "title": "Text"
+                  },
+                  "lines": {
+                    "anyOf": [
+                      {
+                        "items": {
+                          "additionalProperties": true,
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Valfritt i stället för counter_account: motraderna som [{\"account\": 5420, \"amount_ore\": 87600}, {\"account\": 2640, \"amount_ore\": 21900}], debet positivt. Summan ska ta ut bankraden (lika stor, motsatt tecken).",
+                    "title": "Lines"
+                  }
+                },
+                "title": "book_bank_transactionArguments",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "orgnr",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+              "title": "Orgnr",
+              "type": "string"
+            }
+          },
+          {
+            "name": "transaction_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "description": "Banktransaktionens id, t.ex. 812.",
+              "title": "Transaction Id",
+              "type": "integer"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Valfri. Samma nyckel inom ett dygn ger samma svar i stället för att anropet körs igen."
+          }
+        ]
+      }
+    },
+    "/api/v1/tools/book_bank_transaction": {
+      "post": {
+        "operationId": "tool_book_bank_transaction",
+        "tags": [
+          "Verktyg (som MCP)"
+        ],
+        "summary": "Bokför banktransaktion",
+        "description": "Bokför en banktransaktion med ett nytt verifikat och kopplar det till transaktionen. Kvickd lägger själv bankraden (bankkontots bokföringskonto, t.ex. 1930, med transaktionens belopp och datum); du anger motkontot, och momssatsen om det finns moms (för utgifter ingående moms 2640, för intäkter utgående moms efter sats), eller egna motrader (lines) som tillsammans tar ut bankraden. Använd för kortköp, avgifter, Swish och annat utan faktura i Kvickd; för en obetald kund- eller leverantörsfaktura, använd register_invoice_payment_from_bank, och när det redan finns ett verifikat, link_bank_transaction. Följ bolagets instruktioner och book_hint från list_bank_transactions, och bekräfta konto och moms med användaren innan du bokför. Väntande transaktioner kan inte bokföras. Returnerar verifikatet (id och V-nummer).",
+        "x-kvickd-read-only": false,
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Valfri. Samma nyckel inom ett dygn ger samma svar i stället för att anropet körs igen."
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "orgnr": {
+                    "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+                    "title": "Orgnr",
+                    "type": "string"
+                  },
+                  "transaction_id": {
+                    "description": "Banktransaktionens id, t.ex. 812.",
+                    "title": "Transaction Id",
+                    "type": "integer"
+                  },
+                  "counter_account": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Motkontot, t.ex. 5420 (programvaror) eller 6570 (bankkostnader). Behövs om lines inte anges.",
+                    "title": "Counter Account"
+                  },
+                  "vat_rate": {
+                    "default": 0,
+                    "description": "Momssats i procent: 0, 6, 12 eller 25. Beloppet delas upp i netto och moms.",
+                    "title": "Vat Rate",
+                    "type": "integer"
+                  },
+                  "text": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Valfritt: verifikatets text. Utelämna för motpart och meddelande från banken.",
+                    "title": "Text"
+                  },
+                  "lines": {
+                    "anyOf": [
+                      {
+                        "items": {
+                          "additionalProperties": true,
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Valfritt i stället för counter_account: motraderna som [{\"account\": 5420, \"amount_ore\": 87600}, {\"account\": 2640, \"amount_ore\": 21900}], debet positivt. Summan ska ta ut bankraden (lika stor, motsatt tecken).",
+                    "title": "Lines"
+                  }
+                },
+                "required": [
+                  "orgnr",
+                  "transaction_id"
+                ],
+                "title": "book_bank_transactionArguments",
                 "type": "object"
               }
             }
@@ -30584,6 +31036,373 @@
         }
       }
     },
+    "/api/v1/companies/{orgnr}/bank-transactions/ignore": {
+      "post": {
+        "operationId": "ignore_bank_transaction",
+        "tags": [
+          "Bank"
+        ],
+        "summary": "Ignorera banktransaktion",
+        "description": "Markerar banktransaktioner som ignorerade: de ska inte bokföras, och anledningen sparas. Använd bara när användaren säger att transaktionen inte ska bokföras, t.ex. när den redan bokförts på annat sätt som inte går att koppla. Anledningen krävs. Ångra med reopen_bank_transaction.",
+        "x-kvickd-read-only": false,
+        "x-kvickd-mcp-tool": "ignore_bank_transaction",
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "transaction_ids": {
+                    "description": "Transaktionernas id, t.ex. [812].",
+                    "items": {
+                      "type": "integer"
+                    },
+                    "title": "Transaction Ids",
+                    "type": "array"
+                  },
+                  "reason": {
+                    "description": "Varför transaktionen inte ska bokföras, t.ex. \"Privat köp, återbetalt\".",
+                    "title": "Reason",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "transaction_ids",
+                  "reason"
+                ],
+                "title": "ignore_bank_transactionArguments",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "orgnr",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+              "title": "Orgnr",
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Valfri. Samma nyckel inom ett dygn ger samma svar i stället för att anropet körs igen."
+          }
+        ]
+      }
+    },
+    "/api/v1/tools/ignore_bank_transaction": {
+      "post": {
+        "operationId": "tool_ignore_bank_transaction",
+        "tags": [
+          "Verktyg (som MCP)"
+        ],
+        "summary": "Ignorera banktransaktion",
+        "description": "Markerar banktransaktioner som ignorerade: de ska inte bokföras, och anledningen sparas. Använd bara när användaren säger att transaktionen inte ska bokföras, t.ex. när den redan bokförts på annat sätt som inte går att koppla. Anledningen krävs. Ångra med reopen_bank_transaction.",
+        "x-kvickd-read-only": false,
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Valfri. Samma nyckel inom ett dygn ger samma svar i stället för att anropet körs igen."
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "orgnr": {
+                    "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+                    "title": "Orgnr",
+                    "type": "string"
+                  },
+                  "transaction_ids": {
+                    "description": "Transaktionernas id, t.ex. [812].",
+                    "items": {
+                      "type": "integer"
+                    },
+                    "title": "Transaction Ids",
+                    "type": "array"
+                  },
+                  "reason": {
+                    "description": "Varför transaktionen inte ska bokföras, t.ex. \"Privat köp, återbetalt\".",
+                    "title": "Reason",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "orgnr",
+                  "transaction_ids",
+                  "reason"
+                ],
+                "title": "ignore_bank_transactionArguments",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/companies/{orgnr}/sie-import": {
       "post": {
         "operationId": "import_sie",
@@ -30832,6 +31651,379 @@
                   "content_base64"
                 ],
                 "title": "import_sieArguments",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/companies/{orgnr}/bank-transactions/link": {
+      "post": {
+        "operationId": "link_bank_transaction",
+        "tags": [
+          "Bank"
+        ],
+        "summary": "Koppla banktransaktion till verifikat",
+        "description": "Kopplar en eller flera banktransaktioner till ett eller flera befintliga verifikat, så att transaktionerna räknas som bokförda. Använd när betalningen redan är bokförd (t.ex. ett förslag av typen voucher från list_bank_transactions, eller ett verifikat du nyss bokfört med book_voucher); för en obetald faktura, använd register_invoice_payment_from_bank, och för att bokföra med ett nytt verifikat, book_bank_transaction. Kvickd kontrollerar att beloppen går ihop: summan av transaktionerna måste vara lika med summan av verifikatens rader på bankkontots bokföringskonto (t.ex. 1930) som inte redan är kopplade till andra transaktioner, med samma tecken (pengar in = debet). Annars nekas kopplingen och inget ändras. Bekräfta med användaren innan du kopplar. Ändrar inga verifikat.",
+        "x-kvickd-read-only": false,
+        "x-kvickd-mcp-tool": "link_bank_transaction",
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "transaction_ids": {
+                    "description": "Banktransaktionernas id, t.ex. [812]. Flera när ett verifikat bokför flera transaktioner.",
+                    "items": {
+                      "type": "integer"
+                    },
+                    "title": "Transaction Ids",
+                    "type": "array"
+                  },
+                  "voucher_ids": {
+                    "description": "Verifikatens id (heltal, inte V-nummer), t.ex. [118]. Flera när en transaktion bokförts med flera verifikat.",
+                    "items": {
+                      "type": "integer"
+                    },
+                    "title": "Voucher Ids",
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "transaction_ids",
+                  "voucher_ids"
+                ],
+                "title": "link_bank_transactionArguments",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "orgnr",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+              "title": "Orgnr",
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Valfri. Samma nyckel inom ett dygn ger samma svar i stället för att anropet körs igen."
+          }
+        ]
+      }
+    },
+    "/api/v1/tools/link_bank_transaction": {
+      "post": {
+        "operationId": "tool_link_bank_transaction",
+        "tags": [
+          "Verktyg (som MCP)"
+        ],
+        "summary": "Koppla banktransaktion till verifikat",
+        "description": "Kopplar en eller flera banktransaktioner till ett eller flera befintliga verifikat, så att transaktionerna räknas som bokförda. Använd när betalningen redan är bokförd (t.ex. ett förslag av typen voucher från list_bank_transactions, eller ett verifikat du nyss bokfört med book_voucher); för en obetald faktura, använd register_invoice_payment_from_bank, och för att bokföra med ett nytt verifikat, book_bank_transaction. Kvickd kontrollerar att beloppen går ihop: summan av transaktionerna måste vara lika med summan av verifikatens rader på bankkontots bokföringskonto (t.ex. 1930) som inte redan är kopplade till andra transaktioner, med samma tecken (pengar in = debet). Annars nekas kopplingen och inget ändras. Bekräfta med användaren innan du kopplar. Ändrar inga verifikat.",
+        "x-kvickd-read-only": false,
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Valfri. Samma nyckel inom ett dygn ger samma svar i stället för att anropet körs igen."
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "orgnr": {
+                    "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+                    "title": "Orgnr",
+                    "type": "string"
+                  },
+                  "transaction_ids": {
+                    "description": "Banktransaktionernas id, t.ex. [812]. Flera när ett verifikat bokför flera transaktioner.",
+                    "items": {
+                      "type": "integer"
+                    },
+                    "title": "Transaction Ids",
+                    "type": "array"
+                  },
+                  "voucher_ids": {
+                    "description": "Verifikatens id (heltal, inte V-nummer), t.ex. [118]. Flera när en transaktion bokförts med flera verifikat.",
+                    "items": {
+                      "type": "integer"
+                    },
+                    "title": "Voucher Ids",
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "orgnr",
+                  "transaction_ids",
+                  "voucher_ids"
+                ],
+                "title": "link_bank_transactionArguments",
                 "type": "object"
               }
             }
@@ -31288,6 +32480,457 @@
                   "orgnr"
                 ],
                 "title": "list_available_underlagArguments",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/companies/{orgnr}/bank-transactions": {
+      "get": {
+        "operationId": "list_bank_transactions",
+        "tags": [
+          "Bank"
+        ],
+        "summary": "Lista banktransaktioner",
+        "description": "Listar bolagets banktransaktioner från den kopplade banken, som standard de obokade. Använd när get_overview eller list_companies visar obokade banktransaktioner (bank_unbooked), eller när användaren vill bokföra eller stämma av banken. Varje transaktion har id, datum, belopp i öre med tecken (positivt = pengar in, negativt = ut), motpart, meddelande, OCR, bankkontots bokföringskonto (t.ex. 1930) och status: pending (väntande hos banken, kan inte bokföras än), new (obokad), changed (ändrad hos banken efter bokföring), handled (bokförd, med verifikaten) eller ignored (med anledning). Obokade har färdiga förslag (suggestions) med säkerhet sure eller likely: en öppen faktura (bokför betalningen med register_invoice_payment_from_bank) eller ett befintligt verifikat (koppla med link_bank_transaction); utan förslag kan book_hint visa hur samma motpart bokfördes senast (bokför med book_bank_transaction). Visa förslagen för användaren och låt hen bekräfta. Svaret har också bankkontona med saldo i banken och i bokföringen. Läser bara, ändrar inget.",
+        "x-kvickd-read-only": true,
+        "x-kvickd-mcp-tool": "list_bank_transactions",
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "orgnr",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+              "title": "Orgnr",
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "default": "unbooked",
+              "description": "unbooked (standard: obokade och ändrade), pending, booked, ignored eller all.",
+              "title": "Status",
+              "type": "string"
+            },
+            "description": "unbooked (standard: obokade och ändrade), pending, booked, ignored eller all."
+          },
+          {
+            "name": "account_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Valfritt: ett bankkonto (account_id ur svarets accounts).",
+              "title": "Account Id"
+            },
+            "description": "Valfritt: ett bankkonto (account_id ur svarets accounts)."
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Valfritt: från och med datum, ÅÅÅÅ-MM-DD, t.ex. 2026-11-01.",
+              "title": "Start"
+            },
+            "description": "Valfritt: från och med datum, ÅÅÅÅ-MM-DD, t.ex. 2026-11-01."
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Valfritt: till och med datum, ÅÅÅÅ-MM-DD, t.ex. 2026-11-30.",
+              "title": "End"
+            },
+            "description": "Valfritt: till och med datum, ÅÅÅÅ-MM-DD, t.ex. 2026-11-30."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "description": "Antal transaktioner per sida, 1 till 200.",
+              "title": "Limit",
+              "type": "integer"
+            },
+            "description": "Antal transaktioner per sida, 1 till 200."
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "description": "Hoppa över så många (sidbläddring).",
+              "title": "Offset",
+              "type": "integer"
+            },
+            "description": "Hoppa över så många (sidbläddring)."
+          }
+        ]
+      }
+    },
+    "/api/v1/tools/list_bank_transactions": {
+      "post": {
+        "operationId": "tool_list_bank_transactions",
+        "tags": [
+          "Verktyg (som MCP)"
+        ],
+        "summary": "Lista banktransaktioner",
+        "description": "Listar bolagets banktransaktioner från den kopplade banken, som standard de obokade. Använd när get_overview eller list_companies visar obokade banktransaktioner (bank_unbooked), eller när användaren vill bokföra eller stämma av banken. Varje transaktion har id, datum, belopp i öre med tecken (positivt = pengar in, negativt = ut), motpart, meddelande, OCR, bankkontots bokföringskonto (t.ex. 1930) och status: pending (väntande hos banken, kan inte bokföras än), new (obokad), changed (ändrad hos banken efter bokföring), handled (bokförd, med verifikaten) eller ignored (med anledning). Obokade har färdiga förslag (suggestions) med säkerhet sure eller likely: en öppen faktura (bokför betalningen med register_invoice_payment_from_bank) eller ett befintligt verifikat (koppla med link_bank_transaction); utan förslag kan book_hint visa hur samma motpart bokfördes senast (bokför med book_bank_transaction). Visa förslagen för användaren och låt hen bekräfta. Svaret har också bankkontona med saldo i banken och i bokföringen. Läser bara, ändrar inget.",
+        "x-kvickd-read-only": true,
+        "parameters": [],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "orgnr": {
+                    "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+                    "title": "Orgnr",
+                    "type": "string"
+                  },
+                  "status": {
+                    "default": "unbooked",
+                    "description": "unbooked (standard: obokade och ändrade), pending, booked, ignored eller all.",
+                    "title": "Status",
+                    "type": "string"
+                  },
+                  "account_id": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Valfritt: ett bankkonto (account_id ur svarets accounts).",
+                    "title": "Account Id"
+                  },
+                  "start": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Valfritt: från och med datum, ÅÅÅÅ-MM-DD, t.ex. 2026-11-01.",
+                    "title": "Start"
+                  },
+                  "end": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Valfritt: till och med datum, ÅÅÅÅ-MM-DD, t.ex. 2026-11-30.",
+                    "title": "End"
+                  },
+                  "limit": {
+                    "default": 50,
+                    "description": "Antal transaktioner per sida, 1 till 200.",
+                    "title": "Limit",
+                    "type": "integer"
+                  },
+                  "offset": {
+                    "default": 0,
+                    "description": "Hoppa över så många (sidbläddring).",
+                    "title": "Offset",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "orgnr"
+                ],
+                "title": "list_bank_transactionsArguments",
                 "type": "object"
               }
             }
@@ -45452,6 +47095,383 @@
         }
       }
     },
+    "/api/v1/companies/{orgnr}/bank-transactions/{transaction_id}/invoice-payment": {
+      "post": {
+        "operationId": "register_invoice_payment_from_bank",
+        "tags": [
+          "Bank"
+        ],
+        "summary": "Registrera fakturabetalning från banken",
+        "description": "Registrerar betalningen av en obetald kund- eller leverantörsfaktura från en banktransaktion och kopplar dem: betalningen bokförs på transaktionens datum och bankkontots bokföringskonto (t.ex. 1930), som när man registrerar en betalning i Kvickd. Använd för förslag av typen customer_invoice eller supplier_invoice från list_bank_transactions. En kundbetalning måste vara pengar in och en leverantörsbetalning pengar ut. Bekräfta med användaren innan du registrerar.",
+        "x-kvickd-read-only": false,
+        "x-kvickd-mcp-tool": "register_invoice_payment_from_bank",
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "invoice_type": {
+                    "description": "customer_invoice (kundfaktura) eller supplier_invoice (leverantörsfaktura).",
+                    "title": "Invoice Type",
+                    "type": "string"
+                  },
+                  "invoice_id": {
+                    "description": "Fakturans id, t.ex. 42 (target_id i förslaget).",
+                    "title": "Invoice Id",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "invoice_type",
+                  "invoice_id"
+                ],
+                "title": "register_invoice_payment_from_bankArguments",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "orgnr",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+              "title": "Orgnr",
+              "type": "string"
+            }
+          },
+          {
+            "name": "transaction_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "description": "Banktransaktionens id, t.ex. 812.",
+              "title": "Transaction Id",
+              "type": "integer"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Valfri. Samma nyckel inom ett dygn ger samma svar i stället för att anropet körs igen."
+          }
+        ]
+      }
+    },
+    "/api/v1/tools/register_invoice_payment_from_bank": {
+      "post": {
+        "operationId": "tool_register_invoice_payment_from_bank",
+        "tags": [
+          "Verktyg (som MCP)"
+        ],
+        "summary": "Registrera fakturabetalning från banken",
+        "description": "Registrerar betalningen av en obetald kund- eller leverantörsfaktura från en banktransaktion och kopplar dem: betalningen bokförs på transaktionens datum och bankkontots bokföringskonto (t.ex. 1930), som när man registrerar en betalning i Kvickd. Använd för förslag av typen customer_invoice eller supplier_invoice från list_bank_transactions. En kundbetalning måste vara pengar in och en leverantörsbetalning pengar ut. Bekräfta med användaren innan du registrerar.",
+        "x-kvickd-read-only": false,
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Valfri. Samma nyckel inom ett dygn ger samma svar i stället för att anropet körs igen."
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "orgnr": {
+                    "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+                    "title": "Orgnr",
+                    "type": "string"
+                  },
+                  "transaction_id": {
+                    "description": "Banktransaktionens id, t.ex. 812.",
+                    "title": "Transaction Id",
+                    "type": "integer"
+                  },
+                  "invoice_type": {
+                    "description": "customer_invoice (kundfaktura) eller supplier_invoice (leverantörsfaktura).",
+                    "title": "Invoice Type",
+                    "type": "string"
+                  },
+                  "invoice_id": {
+                    "description": "Fakturans id, t.ex. 42 (target_id i förslaget).",
+                    "title": "Invoice Id",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "orgnr",
+                  "transaction_id",
+                  "invoice_type",
+                  "invoice_id"
+                ],
+                "title": "register_invoice_payment_from_bankArguments",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/companies/{orgnr}/rot-rut/{request_id}/payout": {
       "post": {
         "operationId": "register_rot_rut_payout",
@@ -46847,6 +48867,356 @@
                   "year"
                 ],
                 "title": "remove_fiscal_yearArguments",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/companies/{orgnr}/bank-transactions/{transaction_id}/reopen": {
+      "post": {
+        "operationId": "reopen_bank_transaction",
+        "tags": [
+          "Bank"
+        ],
+        "summary": "Ångra bokföring av banktransaktion",
+        "description": "Ångrar för en banktransaktion: tar bort kopplingen till verifikaten eller markeringen ignorerad, så att den blir obokad igen. Verifikaten rörs inte; ska ett verifikat bort vänder du det med reverse_voucher (då blir transaktionen obokad av sig själv). Använd när en transaktion kopplats till fel verifikat.",
+        "x-kvickd-read-only": false,
+        "x-kvickd-mcp-tool": "reopen_bank_transaction",
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {},
+                "title": "reopen_bank_transactionArguments",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "orgnr",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+              "title": "Orgnr",
+              "type": "string"
+            }
+          },
+          {
+            "name": "transaction_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "description": "Banktransaktionens id, t.ex. 812.",
+              "title": "Transaction Id",
+              "type": "integer"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Valfri. Samma nyckel inom ett dygn ger samma svar i stället för att anropet körs igen."
+          }
+        ]
+      }
+    },
+    "/api/v1/tools/reopen_bank_transaction": {
+      "post": {
+        "operationId": "tool_reopen_bank_transaction",
+        "tags": [
+          "Verktyg (som MCP)"
+        ],
+        "summary": "Ångra bokföring av banktransaktion",
+        "description": "Ångrar för en banktransaktion: tar bort kopplingen till verifikaten eller markeringen ignorerad, så att den blir obokad igen. Verifikaten rörs inte; ska ett verifikat bort vänder du det med reverse_voucher (då blir transaktionen obokad av sig själv). Använd när en transaktion kopplats till fel verifikat.",
+        "x-kvickd-read-only": false,
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Valfri. Samma nyckel inom ett dygn ger samma svar i stället för att anropet körs igen."
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "orgnr": {
+                    "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+                    "title": "Orgnr",
+                    "type": "string"
+                  },
+                  "transaction_id": {
+                    "description": "Banktransaktionens id, t.ex. 812.",
+                    "title": "Transaction Id",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "orgnr",
+                  "transaction_id"
+                ],
+                "title": "reopen_bank_transactionArguments",
                 "type": "object"
               }
             }
