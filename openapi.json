@@ -2157,7 +2157,7 @@
           "Tidrapportering"
         ],
         "summary": "Lägg in tidpost",
-        "description": "Lägg in en tidpost åt en anställd (t.ex. från en tidlapp). Högst 24 timmar per dag. Posten väntar alltid på attest: tidrapporter attesteras av en människa i Kvickd under Lön, Tidrapporter, aldrig via den här kopplingen. Scope payroll. Argument: orgnr, employee_id, work_date (YYYY-MM-DD), hours (t.ex. 7.5); valfritt kind (arbete|overtid|ob|sjuk|semester|vab|ledig, default arbete), project (kund eller projekt), note.",
+        "description": "Lägg in en tidpost åt en anställd (t.ex. från en tidlapp). Högst 24 timmar per dag. Posten väntar alltid på attest: tidrapporter attesteras av en människa i Kvickd under Lön, Tidrapporter, aldrig via den här kopplingen. Scope payroll. Argument: orgnr, employee_id, work_date (YYYY-MM-DD), hours (t.ex. 7.5); valfritt kind (arbete|overtid|ob|sjuk|semester|vab|ledig, default arbete), project (har bolaget projekt i list_projects: ett aktivt projektnummer därifrån, annars fritext som kund eller projekt), note.",
         "x-kvickd-read-only": false,
         "x-kvickd-mcp-tool": "add_time_entry",
         "responses": {
@@ -2592,7 +2592,7 @@
           "Verktyg (som MCP)"
         ],
         "summary": "Lägg in tidpost",
-        "description": "Lägg in en tidpost åt en anställd (t.ex. från en tidlapp). Högst 24 timmar per dag. Posten väntar alltid på attest: tidrapporter attesteras av en människa i Kvickd under Lön, Tidrapporter, aldrig via den här kopplingen. Scope payroll. Argument: orgnr, employee_id, work_date (YYYY-MM-DD), hours (t.ex. 7.5); valfritt kind (arbete|overtid|ob|sjuk|semester|vab|ledig, default arbete), project (kund eller projekt), note.",
+        "description": "Lägg in en tidpost åt en anställd (t.ex. från en tidlapp). Högst 24 timmar per dag. Posten väntar alltid på attest: tidrapporter attesteras av en människa i Kvickd under Lön, Tidrapporter, aldrig via den här kopplingen. Scope payroll. Argument: orgnr, employee_id, work_date (YYYY-MM-DD), hours (t.ex. 7.5); valfritt kind (arbete|overtid|ob|sjuk|semester|vab|ledig, default arbete), project (har bolaget projekt i list_projects: ett aktivt projektnummer därifrån, annars fritext som kund eller projekt), note.",
         "x-kvickd-read-only": false,
         "parameters": [
           {
@@ -6089,7 +6089,7 @@
           "Bokföring och huvudbok"
         ],
         "summary": "Bokför verifikat med källhänvisning",
-        "description": "Bokför ett verifikat i huvudboken med debet- och kreditrader och en obligatorisk källhänvisning (basis). Använd när verifikatet bygger på något du har läst i Kvickd, t.ex. en bankrad, en avvikelse eller ett godkänt förslag, och ska kunna spåras dit. Vill du bokföra med tecknade belopp och bifoga kvitton direkt, använd create_voucher; ska en människa granska först, använd propose_voucher. Returnerar verifikatets id, serie och nummer. Bieffekt: verifikatet postas direkt. Koden validerar att debet är lika med kredit, att det finns minst två rader och att perioden inte är låst, och ett satt bokföringstak får inte överstigas. Underlag i annan valuta än SEK: gissa aldrig växelkursen. Fråga användaren efter kursen (SEK per 1 enhet) eller SEK-beloppet (t.ex. det som drogs från kontot), räkna raderna i SEK och ange currency, foreign_amount_minor och fx_rate eller total_sek_ore, så dokumenteras kursen på verifikatet. Ett datum mer än 30 dagar fram kräver confirm=true efter att användaren bekräftat datumet. Rader: [{account, debit_ore, credit_ore, text?}] i öre med exakt ett belopp skilt från noll per rad, eller [{account, amount_ore, text?}] med tecken (debet positivt, kredit negativt). Raderna kommer tillbaka med båda formaten från list_voucher_drafts och get_voucher. Kräver behörigheten book.",
+        "description": "Bokför ett verifikat i huvudboken med debet- och kreditrader och en obligatorisk källhänvisning (basis). Använd när verifikatet bygger på något du har läst i Kvickd, t.ex. en bankrad, en avvikelse eller ett godkänt förslag, och ska kunna spåras dit. Vill du bokföra med tecknade belopp och bifoga kvitton direkt, använd create_voucher; ska en människa granska först, använd propose_voucher. Returnerar verifikatets id, serie och nummer. Bieffekt: verifikatet postas direkt. Koden validerar att debet är lika med kredit, att det finns minst två rader och att perioden inte är låst, och ett satt bokföringstak får inte överstigas. Underlag i annan valuta än SEK: gissa aldrig växelkursen. Fråga användaren efter kursen (SEK per 1 enhet) eller SEK-beloppet (t.ex. det som drogs från kontot), räkna raderna i SEK och ange currency, foreign_amount_minor och fx_rate eller total_sek_ore, så dokumenteras kursen på verifikatet. Ett datum mer än 30 dagar fram kräver confirm=true efter att användaren bekräftat datumet. Rader: [{account, debit_ore, credit_ore, text?, project?, cost_center?}] i öre med exakt ett belopp skilt från noll per rad, eller [{account, amount_ore, text?, project?, cost_center?}] med tecken (debet positivt, kredit negativt). project är ett projektnummer ur list_projects och cost_center ett kostnadsställe ur list_cost_centers (båda valfria). vat_code (valfri) för raden till en annan momsruta än kontots: MP1-MP3 (05), UTT (06), VMB (07), HYR (08), IVEU/ITEU/ITU/IVOS/ITOS (20-24), FVEU (35), FVEX (36), TPI/TPF (37/38), FTEU (39), FTU (40), FOS (41), MF (42), IMP (50) eller EJ (ingen ruta). Raderna kommer tillbaka med båda formaten från list_voucher_drafts och get_voucher. series (default A) är en av bolagets aktiva serier ur list_voucher_series. Kräver behörigheten book.",
         "x-kvickd-read-only": false,
         "x-kvickd-mcp-tool": "book_voucher",
         "responses": {
@@ -6379,7 +6379,7 @@
           "Verktyg (som MCP)"
         ],
         "summary": "Bokför verifikat med källhänvisning",
-        "description": "Bokför ett verifikat i huvudboken med debet- och kreditrader och en obligatorisk källhänvisning (basis). Använd när verifikatet bygger på något du har läst i Kvickd, t.ex. en bankrad, en avvikelse eller ett godkänt förslag, och ska kunna spåras dit. Vill du bokföra med tecknade belopp och bifoga kvitton direkt, använd create_voucher; ska en människa granska först, använd propose_voucher. Returnerar verifikatets id, serie och nummer. Bieffekt: verifikatet postas direkt. Koden validerar att debet är lika med kredit, att det finns minst två rader och att perioden inte är låst, och ett satt bokföringstak får inte överstigas. Underlag i annan valuta än SEK: gissa aldrig växelkursen. Fråga användaren efter kursen (SEK per 1 enhet) eller SEK-beloppet (t.ex. det som drogs från kontot), räkna raderna i SEK och ange currency, foreign_amount_minor och fx_rate eller total_sek_ore, så dokumenteras kursen på verifikatet. Ett datum mer än 30 dagar fram kräver confirm=true efter att användaren bekräftat datumet. Rader: [{account, debit_ore, credit_ore, text?}] i öre med exakt ett belopp skilt från noll per rad, eller [{account, amount_ore, text?}] med tecken (debet positivt, kredit negativt). Raderna kommer tillbaka med båda formaten från list_voucher_drafts och get_voucher. Kräver behörigheten book.",
+        "description": "Bokför ett verifikat i huvudboken med debet- och kreditrader och en obligatorisk källhänvisning (basis). Använd när verifikatet bygger på något du har läst i Kvickd, t.ex. en bankrad, en avvikelse eller ett godkänt förslag, och ska kunna spåras dit. Vill du bokföra med tecknade belopp och bifoga kvitton direkt, använd create_voucher; ska en människa granska först, använd propose_voucher. Returnerar verifikatets id, serie och nummer. Bieffekt: verifikatet postas direkt. Koden validerar att debet är lika med kredit, att det finns minst två rader och att perioden inte är låst, och ett satt bokföringstak får inte överstigas. Underlag i annan valuta än SEK: gissa aldrig växelkursen. Fråga användaren efter kursen (SEK per 1 enhet) eller SEK-beloppet (t.ex. det som drogs från kontot), räkna raderna i SEK och ange currency, foreign_amount_minor och fx_rate eller total_sek_ore, så dokumenteras kursen på verifikatet. Ett datum mer än 30 dagar fram kräver confirm=true efter att användaren bekräftat datumet. Rader: [{account, debit_ore, credit_ore, text?, project?, cost_center?}] i öre med exakt ett belopp skilt från noll per rad, eller [{account, amount_ore, text?, project?, cost_center?}] med tecken (debet positivt, kredit negativt). project är ett projektnummer ur list_projects och cost_center ett kostnadsställe ur list_cost_centers (båda valfria). vat_code (valfri) för raden till en annan momsruta än kontots: MP1-MP3 (05), UTT (06), VMB (07), HYR (08), IVEU/ITEU/ITU/IVOS/ITOS (20-24), FVEU (35), FVEX (36), TPI/TPF (37/38), FTEU (39), FTU (40), FOS (41), MF (42), IMP (50) eller EJ (ingen ruta). Raderna kommer tillbaka med båda formaten från list_voucher_drafts och get_voucher. series (default A) är en av bolagets aktiva serier ur list_voucher_series. Kräver behörigheten book.",
         "x-kvickd-read-only": false,
         "parameters": [
           {
@@ -10078,7 +10078,7 @@
           "Kundfakturor"
         ],
         "summary": "Skapa kundfaktura",
-        "description": "Skapa en kundfaktura (utkast; bokförs inte förrän du bokför den). Scope reconcile. Rader: [{description, period?, quantity_milli?, unit_price_ore, vat_rate, account?}] (antal ×1000). Radens account = intäktskonto; utelämnas det används income_account, annars 3001. Radens belopp (antal × pris) avrundas först till hela öre per rad (0,5 uppåt). Momsen räknas sedan per momssats på summan av raderna och avrundas till närmaste öre (0-4 nedåt, 5-9 uppåt); skickas total_ore och vat_ore med raderna kontrolleras att de stämmer, annars avvisas fakturan med Kvickds belopp. Utan rader anges total_ore/vat_ore/income_account (enradsläge). Momsen bokförs på rate-specifikt konto (25 %→2611, 12 %→2621, 6 %→2631, BAS 2026) så deklarationen hamnar i rätt ruta. Argument: orgnr, customer_name, invoice_date; valfritt invoice_number (unikt per bolag; utelämnat tas nästa nummer i bolagets serie), customer_id (kund i kundregistret; kundens org.nr, adress, e-post och referens följer med), lines, due_date, ocr, income_account, total_ore, vat_ore, currency (default SEK), rounding_ore (öresutjämning), customer_orgnr, customer_address, customer_email, customer_reference, payment_terms, service_description, seller_address (avsändarens adress, rullas fram), seller_bank, seller_iban, seller_bic, seller_bankgiro, seller_contact, customer_vat_number, customer_country (ISO-kod, t.ex. DE), vat_mode, show_late_interest (false döljer villkoret om dröjsmålsränta på just den här fakturan; har bolaget dolt villkoret syns det inte på någon faktura, se update_invoice_settings). Försäljning till ett företag i annat EU-land: vat_mode eu_tjanster (omvänd betalningsskyldighet, konto 3308, ruta 39) eller eu_varor (unionsintern leverans, konto 3108, ruta 35); kräver köparens momsregistreringsnummer från det landet, raderna får 0 % moms och fakturan hänvisningen till mervärdesskattedirektivet. Försäljningen ska även redovisas i periodisk sammanställning, som användaren lämnar i Skatteverkets e-tjänst. Utan due_date räknas förfallodagen fram ur payment_terms (t.ex. \"30 dagar\"); utan payment_terms gäller kundens eller bolagets villkor. Förfallodagen får inte vara före invoice_date. Ändra i efterhand med update_customer_invoice. ROT/RUT (husarbete till privatperson): märk raderna med husarbete_kind (arbete|material|ovrigt), och för arbetsrader work_type (Skatteverkets kategori, se arbetstyper i list_rot_rut, t.ex. Bygg, El, Vvs, Stadning, Tradgardsarbete) samt hours_milli (arbetade timmar ×1000, krävs även vid fast pris). Skicka husarbete = {type: ROT|RUT, buyers?: [{name?, amount_ore?}], amount_ore?, property? (fastighetsbeteckning) ELLER brf_orgnr + apartment (bostadsrätt)}. Utan buyers blir kunden köpare. Köparnas personnummer tas inte emot här: användaren lägger in dem i Kvickd under Kundfakturor (Redigera fakturan, ROT/RUT-uppgifterna), och fakturan kan bokföras först när de finns. Be inte om personnummer i chatten. Utan belopp begärs högsta möjliga avdrag (ROT 30 %, RUT 50 % av arbetskostnaden inkl. moms; tak 50 000/75 000 kr per person och år). Svaret har husarbete.to_pay_ore = det kunden betalar och husarbete.missing = det som saknas för bokföring. Valfritt delivery_date: leveransdatum när det skiljer sig från fakturadatumet (t.ex. en förskottsfaktura). Fakturan skapas i SEK.",
+        "description": "Skapa en kundfaktura (utkast; bokförs inte förrän du bokför den). Scope reconcile. Rader: [{description, period?, quantity_milli?, unit_price_ore, vat_rate, account?}] (antal ×1000). Radens account = intäktskonto; utelämnas det används income_account, annars 3001. Radens belopp (antal × pris) avrundas först till hela öre per rad (0,5 uppåt). Momsen räknas sedan per momssats på summan av raderna och avrundas till närmaste öre (0-4 nedåt, 5-9 uppåt); skickas total_ore och vat_ore med raderna kontrolleras att de stämmer, annars avvisas fakturan med Kvickds belopp. Utan rader anges total_ore/vat_ore/income_account (enradsläge). Momsen bokförs på rate-specifikt konto (25 %→2611, 12 %→2621, 6 %→2631, BAS 2026) så deklarationen hamnar i rätt ruta. Argument: orgnr, customer_name, invoice_date; valfritt invoice_number (unikt per bolag; utelämnat tas nästa nummer i bolagets serie), customer_id (kund i kundregistret; kundens org.nr, adress, e-post och referens följer med), lines, due_date, ocr, income_account, total_ore, vat_ore, currency (default SEK), rounding_ore (öresutjämning), customer_orgnr, customer_address, customer_email, customer_reference, payment_terms, service_description, seller_address (avsändarens adress, rullas fram), seller_bank, seller_iban, seller_bic, seller_bankgiro, seller_contact, customer_vat_number, customer_country (ISO-kod, t.ex. DE), vat_mode, show_late_interest (false döljer villkoret om dröjsmålsränta på just den här fakturan; har bolaget dolt villkoret syns det inte på någon faktura, se update_invoice_settings). Försäljning till ett företag i annat EU-land: vat_mode eu_tjanster (omvänd betalningsskyldighet, konto 3308, ruta 39) eller eu_varor (unionsintern leverans, konto 3108, ruta 35); kräver köparens momsregistreringsnummer från det landet, raderna får 0 % moms och fakturan hänvisningen till mervärdesskattedirektivet. Försäljningen ska även redovisas i periodisk sammanställning, som användaren lämnar i Skatteverkets e-tjänst. Utan due_date räknas förfallodagen fram ur payment_terms (t.ex. \"30 dagar\"); utan payment_terms gäller kundens eller bolagets villkor. Förfallodagen får inte vara före invoice_date. Ändra i efterhand med update_customer_invoice. ROT/RUT (husarbete till privatperson): märk raderna med husarbete_kind (arbete|material|ovrigt), och för arbetsrader work_type (Skatteverkets kategori, se arbetstyper i list_rot_rut, t.ex. Bygg, El, Vvs, Stadning, Tradgardsarbete) samt hours_milli (arbetade timmar ×1000, krävs även vid fast pris). Skicka husarbete = {type: ROT|RUT, buyers?: [{name?, amount_ore?}], amount_ore?, property? (fastighetsbeteckning) ELLER brf_orgnr + apartment (bostadsrätt)}. Utan buyers blir kunden köpare. Köparnas personnummer tas inte emot här: användaren lägger in dem i Kvickd under Kundfakturor (Redigera fakturan, ROT/RUT-uppgifterna), och fakturan kan bokföras först när de finns. Be inte om personnummer i chatten. Utan belopp begärs högsta möjliga avdrag (ROT 30 %, RUT 50 % av arbetskostnaden inkl. moms; tak 50 000/75 000 kr per person och år). Svaret har husarbete.to_pay_ore = det kunden betalar och husarbete.missing = det som saknas för bokföring. Valfritt delivery_date: leveransdatum när det skiljer sig från fakturadatumet (t.ex. en förskottsfaktura). Fakturan skapas i SEK. Valfritt project: projektnummer ur list_projects; fakturans intäktsrader bokförs på projektet. Valfritt cost_center: kostnadsställe ur list_cost_centers, på samma sätt.",
         "x-kvickd-read-only": false,
         "x-kvickd-mcp-tool": "create_customer_invoice",
         "responses": {
@@ -10533,6 +10533,30 @@
                     ],
                     "default": null,
                     "title": "Delivery Date"
+                  },
+                  "project": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Project"
+                  },
+                  "cost_center": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Cost Center"
                   }
                 },
                 "required": [
@@ -10739,7 +10763,7 @@
           "Verktyg (som MCP)"
         ],
         "summary": "Skapa kundfaktura",
-        "description": "Skapa en kundfaktura (utkast; bokförs inte förrän du bokför den). Scope reconcile. Rader: [{description, period?, quantity_milli?, unit_price_ore, vat_rate, account?}] (antal ×1000). Radens account = intäktskonto; utelämnas det används income_account, annars 3001. Radens belopp (antal × pris) avrundas först till hela öre per rad (0,5 uppåt). Momsen räknas sedan per momssats på summan av raderna och avrundas till närmaste öre (0-4 nedåt, 5-9 uppåt); skickas total_ore och vat_ore med raderna kontrolleras att de stämmer, annars avvisas fakturan med Kvickds belopp. Utan rader anges total_ore/vat_ore/income_account (enradsläge). Momsen bokförs på rate-specifikt konto (25 %→2611, 12 %→2621, 6 %→2631, BAS 2026) så deklarationen hamnar i rätt ruta. Argument: orgnr, customer_name, invoice_date; valfritt invoice_number (unikt per bolag; utelämnat tas nästa nummer i bolagets serie), customer_id (kund i kundregistret; kundens org.nr, adress, e-post och referens följer med), lines, due_date, ocr, income_account, total_ore, vat_ore, currency (default SEK), rounding_ore (öresutjämning), customer_orgnr, customer_address, customer_email, customer_reference, payment_terms, service_description, seller_address (avsändarens adress, rullas fram), seller_bank, seller_iban, seller_bic, seller_bankgiro, seller_contact, customer_vat_number, customer_country (ISO-kod, t.ex. DE), vat_mode, show_late_interest (false döljer villkoret om dröjsmålsränta på just den här fakturan; har bolaget dolt villkoret syns det inte på någon faktura, se update_invoice_settings). Försäljning till ett företag i annat EU-land: vat_mode eu_tjanster (omvänd betalningsskyldighet, konto 3308, ruta 39) eller eu_varor (unionsintern leverans, konto 3108, ruta 35); kräver köparens momsregistreringsnummer från det landet, raderna får 0 % moms och fakturan hänvisningen till mervärdesskattedirektivet. Försäljningen ska även redovisas i periodisk sammanställning, som användaren lämnar i Skatteverkets e-tjänst. Utan due_date räknas förfallodagen fram ur payment_terms (t.ex. \"30 dagar\"); utan payment_terms gäller kundens eller bolagets villkor. Förfallodagen får inte vara före invoice_date. Ändra i efterhand med update_customer_invoice. ROT/RUT (husarbete till privatperson): märk raderna med husarbete_kind (arbete|material|ovrigt), och för arbetsrader work_type (Skatteverkets kategori, se arbetstyper i list_rot_rut, t.ex. Bygg, El, Vvs, Stadning, Tradgardsarbete) samt hours_milli (arbetade timmar ×1000, krävs även vid fast pris). Skicka husarbete = {type: ROT|RUT, buyers?: [{name?, amount_ore?}], amount_ore?, property? (fastighetsbeteckning) ELLER brf_orgnr + apartment (bostadsrätt)}. Utan buyers blir kunden köpare. Köparnas personnummer tas inte emot här: användaren lägger in dem i Kvickd under Kundfakturor (Redigera fakturan, ROT/RUT-uppgifterna), och fakturan kan bokföras först när de finns. Be inte om personnummer i chatten. Utan belopp begärs högsta möjliga avdrag (ROT 30 %, RUT 50 % av arbetskostnaden inkl. moms; tak 50 000/75 000 kr per person och år). Svaret har husarbete.to_pay_ore = det kunden betalar och husarbete.missing = det som saknas för bokföring. Valfritt delivery_date: leveransdatum när det skiljer sig från fakturadatumet (t.ex. en förskottsfaktura). Fakturan skapas i SEK.",
+        "description": "Skapa en kundfaktura (utkast; bokförs inte förrän du bokför den). Scope reconcile. Rader: [{description, period?, quantity_milli?, unit_price_ore, vat_rate, account?}] (antal ×1000). Radens account = intäktskonto; utelämnas det används income_account, annars 3001. Radens belopp (antal × pris) avrundas först till hela öre per rad (0,5 uppåt). Momsen räknas sedan per momssats på summan av raderna och avrundas till närmaste öre (0-4 nedåt, 5-9 uppåt); skickas total_ore och vat_ore med raderna kontrolleras att de stämmer, annars avvisas fakturan med Kvickds belopp. Utan rader anges total_ore/vat_ore/income_account (enradsläge). Momsen bokförs på rate-specifikt konto (25 %→2611, 12 %→2621, 6 %→2631, BAS 2026) så deklarationen hamnar i rätt ruta. Argument: orgnr, customer_name, invoice_date; valfritt invoice_number (unikt per bolag; utelämnat tas nästa nummer i bolagets serie), customer_id (kund i kundregistret; kundens org.nr, adress, e-post och referens följer med), lines, due_date, ocr, income_account, total_ore, vat_ore, currency (default SEK), rounding_ore (öresutjämning), customer_orgnr, customer_address, customer_email, customer_reference, payment_terms, service_description, seller_address (avsändarens adress, rullas fram), seller_bank, seller_iban, seller_bic, seller_bankgiro, seller_contact, customer_vat_number, customer_country (ISO-kod, t.ex. DE), vat_mode, show_late_interest (false döljer villkoret om dröjsmålsränta på just den här fakturan; har bolaget dolt villkoret syns det inte på någon faktura, se update_invoice_settings). Försäljning till ett företag i annat EU-land: vat_mode eu_tjanster (omvänd betalningsskyldighet, konto 3308, ruta 39) eller eu_varor (unionsintern leverans, konto 3108, ruta 35); kräver köparens momsregistreringsnummer från det landet, raderna får 0 % moms och fakturan hänvisningen till mervärdesskattedirektivet. Försäljningen ska även redovisas i periodisk sammanställning, som användaren lämnar i Skatteverkets e-tjänst. Utan due_date räknas förfallodagen fram ur payment_terms (t.ex. \"30 dagar\"); utan payment_terms gäller kundens eller bolagets villkor. Förfallodagen får inte vara före invoice_date. Ändra i efterhand med update_customer_invoice. ROT/RUT (husarbete till privatperson): märk raderna med husarbete_kind (arbete|material|ovrigt), och för arbetsrader work_type (Skatteverkets kategori, se arbetstyper i list_rot_rut, t.ex. Bygg, El, Vvs, Stadning, Tradgardsarbete) samt hours_milli (arbetade timmar ×1000, krävs även vid fast pris). Skicka husarbete = {type: ROT|RUT, buyers?: [{name?, amount_ore?}], amount_ore?, property? (fastighetsbeteckning) ELLER brf_orgnr + apartment (bostadsrätt)}. Utan buyers blir kunden köpare. Köparnas personnummer tas inte emot här: användaren lägger in dem i Kvickd under Kundfakturor (Redigera fakturan, ROT/RUT-uppgifterna), och fakturan kan bokföras först när de finns. Be inte om personnummer i chatten. Utan belopp begärs högsta möjliga avdrag (ROT 30 %, RUT 50 % av arbetskostnaden inkl. moms; tak 50 000/75 000 kr per person och år). Svaret har husarbete.to_pay_ore = det kunden betalar och husarbete.missing = det som saknas för bokföring. Valfritt delivery_date: leveransdatum när det skiljer sig från fakturadatumet (t.ex. en förskottsfaktura). Fakturan skapas i SEK. Valfritt project: projektnummer ur list_projects; fakturans intäktsrader bokförs på projektet. Valfritt cost_center: kostnadsställe ur list_cost_centers, på samma sätt.",
         "x-kvickd-read-only": false,
         "parameters": [
           {
@@ -11088,6 +11112,30 @@
                     ],
                     "default": null,
                     "title": "Delivery Date"
+                  },
+                  "project": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Project"
+                  },
+                  "cost_center": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Cost Center"
                   }
                 },
                 "required": [
@@ -13671,7 +13719,7 @@
           "Leverantörsfakturor"
         ],
         "summary": "Registrera leverantörsfaktura",
-        "description": "Registrera en leverantörsfaktura (bokförs inte förrän du bokför den med book_supplier_invoice). Scope reconcile. Ange antingen kontorader (lines = [{account, net_ore, vat_rate, description}]; momsen räknas per momssats på summan av raderna, avrundad till närmaste öre, och total härleds ur raderna + rounding_ore. Skicka gärna med fakturans vat_ore och total_ore: har leverantören avrundat momsen annorlunda används dess moms om skillnaden ryms i avrundningen, högst ett öre per rad; större skillnader och en total som inte går ihop avvisas) ELLER enradsläget (total_ore + vat_ore + expense_account). document_id kopplar ett underlag (fakturans PDF från inkorg/dokument, se list_available_underlag). ANNAN VALUTA än SEK (currency, t.ex. EUR/USD): ange beloppen som på fakturan (hundradelar i fakturans valuta) och fx_rate (SEK per 1 enhet) ELLER total_sek_ore (totalbelopp i SEK) som ANVÄNDAREN har angett. Gissa aldrig kursen: fråga användaren. Klienter med stöd för elicitation får frågan direkt; annars returneras ett fel med frågan. Kvickd räknar om till SEK och sparar originalbelopp och kurs. Argument: orgnr, supplier_name, invoice_number, invoice_date; valfritt lines, rounding_ore, total_ore, vat_ore, due_date, ocr, currency, fx_rate, total_sek_ore, expense_account, supplier_id, document_id, delivery_date (leveransdatum när det skiljer sig från fakturadatumet, t.ex. en förskottsfaktura). Köp med omvänd moms (konto 4415-4427 och 4515-4537): momssatsen på raden är 0; Kvickd bokför utgående och ingående moms. Import av varor: bokför varorna på ett vanligt inköpskonto (t.ex. 4010); importmomsen bokförs efter Tullverkets beslut med ett eget verifikat på beslutets datum: D 4545 / K 4598 för beskattningsunderlaget (ruta 50) och D 2645 / K 2615 för momsen (4546/2625 för 12 %, 4547/2635 för 6 %). Kontona 4545-4547 och 4085-4087 nekas på leverantörsfakturan.",
+        "description": "Registrera en leverantörsfaktura (bokförs inte förrän du bokför den med book_supplier_invoice). Scope reconcile. Ange antingen kontorader (lines = [{account, net_ore, vat_rate, description}]; momsen räknas per momssats på summan av raderna, avrundad till närmaste öre, och total härleds ur raderna + rounding_ore. Skicka gärna med fakturans vat_ore och total_ore: har leverantören avrundat momsen annorlunda används dess moms om skillnaden ryms i avrundningen, högst ett öre per rad; större skillnader och en total som inte går ihop avvisas) ELLER enradsläget (total_ore + vat_ore + expense_account). document_id kopplar ett underlag (fakturans PDF från inkorg/dokument, se list_available_underlag). ANNAN VALUTA än SEK (currency, t.ex. EUR/USD): ange beloppen som på fakturan (hundradelar i fakturans valuta) och fx_rate (SEK per 1 enhet) ELLER total_sek_ore (totalbelopp i SEK) som ANVÄNDAREN har angett. Gissa aldrig kursen: fråga användaren. Klienter med stöd för elicitation får frågan direkt; annars returneras ett fel med frågan. Kvickd räknar om till SEK och sparar originalbelopp och kurs. Argument: orgnr, supplier_name, invoice_number, invoice_date; valfritt lines, rounding_ore, total_ore, vat_ore, due_date, ocr, currency, fx_rate, total_sek_ore, expense_account, supplier_id, document_id, delivery_date (leveransdatum när det skiljer sig från fakturadatumet, t.ex. en förskottsfaktura). Köp med omvänd moms (konto 4415-4427 och 4515-4537): momssatsen på raden är 0; Kvickd bokför utgående och ingående moms. Import av varor: bokför varorna på ett vanligt inköpskonto (t.ex. 4010); importmomsen bokförs efter Tullverkets beslut med ett eget verifikat på beslutets datum: D 4545 / K 4598 för beskattningsunderlaget (ruta 50) och D 2645 / K 2615 för momsen (4546/2625 för 12 %, 4547/2635 för 6 %). Kontona 4545-4547 och 4085-4087 nekas på leverantörsfakturan. Valfritt project: projektnummer ur list_projects; fakturans kostnadsrader bokförs på projektet. Valfritt cost_center: kostnadsställe ur list_cost_centers, på samma sätt.",
         "x-kvickd-read-only": false,
         "x-kvickd-mcp-tool": "create_supplier_invoice",
         "responses": {
@@ -13959,6 +14007,30 @@
                     ],
                     "default": null,
                     "title": "Delivery Date"
+                  },
+                  "project": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Project"
+                  },
+                  "cost_center": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Cost Center"
                   }
                 },
                 "required": [
@@ -14166,7 +14238,7 @@
           "Verktyg (som MCP)"
         ],
         "summary": "Registrera leverantörsfaktura",
-        "description": "Registrera en leverantörsfaktura (bokförs inte förrän du bokför den med book_supplier_invoice). Scope reconcile. Ange antingen kontorader (lines = [{account, net_ore, vat_rate, description}]; momsen räknas per momssats på summan av raderna, avrundad till närmaste öre, och total härleds ur raderna + rounding_ore. Skicka gärna med fakturans vat_ore och total_ore: har leverantören avrundat momsen annorlunda används dess moms om skillnaden ryms i avrundningen, högst ett öre per rad; större skillnader och en total som inte går ihop avvisas) ELLER enradsläget (total_ore + vat_ore + expense_account). document_id kopplar ett underlag (fakturans PDF från inkorg/dokument, se list_available_underlag). ANNAN VALUTA än SEK (currency, t.ex. EUR/USD): ange beloppen som på fakturan (hundradelar i fakturans valuta) och fx_rate (SEK per 1 enhet) ELLER total_sek_ore (totalbelopp i SEK) som ANVÄNDAREN har angett. Gissa aldrig kursen: fråga användaren. Klienter med stöd för elicitation får frågan direkt; annars returneras ett fel med frågan. Kvickd räknar om till SEK och sparar originalbelopp och kurs. Argument: orgnr, supplier_name, invoice_number, invoice_date; valfritt lines, rounding_ore, total_ore, vat_ore, due_date, ocr, currency, fx_rate, total_sek_ore, expense_account, supplier_id, document_id, delivery_date (leveransdatum när det skiljer sig från fakturadatumet, t.ex. en förskottsfaktura). Köp med omvänd moms (konto 4415-4427 och 4515-4537): momssatsen på raden är 0; Kvickd bokför utgående och ingående moms. Import av varor: bokför varorna på ett vanligt inköpskonto (t.ex. 4010); importmomsen bokförs efter Tullverkets beslut med ett eget verifikat på beslutets datum: D 4545 / K 4598 för beskattningsunderlaget (ruta 50) och D 2645 / K 2615 för momsen (4546/2625 för 12 %, 4547/2635 för 6 %). Kontona 4545-4547 och 4085-4087 nekas på leverantörsfakturan.",
+        "description": "Registrera en leverantörsfaktura (bokförs inte förrän du bokför den med book_supplier_invoice). Scope reconcile. Ange antingen kontorader (lines = [{account, net_ore, vat_rate, description}]; momsen räknas per momssats på summan av raderna, avrundad till närmaste öre, och total härleds ur raderna + rounding_ore. Skicka gärna med fakturans vat_ore och total_ore: har leverantören avrundat momsen annorlunda används dess moms om skillnaden ryms i avrundningen, högst ett öre per rad; större skillnader och en total som inte går ihop avvisas) ELLER enradsläget (total_ore + vat_ore + expense_account). document_id kopplar ett underlag (fakturans PDF från inkorg/dokument, se list_available_underlag). ANNAN VALUTA än SEK (currency, t.ex. EUR/USD): ange beloppen som på fakturan (hundradelar i fakturans valuta) och fx_rate (SEK per 1 enhet) ELLER total_sek_ore (totalbelopp i SEK) som ANVÄNDAREN har angett. Gissa aldrig kursen: fråga användaren. Klienter med stöd för elicitation får frågan direkt; annars returneras ett fel med frågan. Kvickd räknar om till SEK och sparar originalbelopp och kurs. Argument: orgnr, supplier_name, invoice_number, invoice_date; valfritt lines, rounding_ore, total_ore, vat_ore, due_date, ocr, currency, fx_rate, total_sek_ore, expense_account, supplier_id, document_id, delivery_date (leveransdatum när det skiljer sig från fakturadatumet, t.ex. en förskottsfaktura). Köp med omvänd moms (konto 4415-4427 och 4515-4537): momssatsen på raden är 0; Kvickd bokför utgående och ingående moms. Import av varor: bokför varorna på ett vanligt inköpskonto (t.ex. 4010); importmomsen bokförs efter Tullverkets beslut med ett eget verifikat på beslutets datum: D 4545 / K 4598 för beskattningsunderlaget (ruta 50) och D 2645 / K 2615 för momsen (4546/2625 för 12 %, 4547/2635 för 6 %). Kontona 4545-4547 och 4085-4087 nekas på leverantörsfakturan. Valfritt project: projektnummer ur list_projects; fakturans kostnadsrader bokförs på projektet. Valfritt cost_center: kostnadsställe ur list_cost_centers, på samma sätt.",
         "x-kvickd-read-only": false,
         "parameters": [
           {
@@ -14348,6 +14420,30 @@
                     ],
                     "default": null,
                     "title": "Delivery Date"
+                  },
+                  "project": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Project"
+                  },
+                  "cost_center": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Cost Center"
                   }
                 },
                 "required": [
@@ -14868,7 +14964,7 @@
           "Bokföring och huvudbok"
         ],
         "summary": "Bokför verifikat med underlag",
-        "description": "Bokför ett verifikat i huvudboken med tecknade belopp (debet positivt, kredit negativt), som när en människa använder bokföringsformuläret i appen. Använd för fristående bokningar, t.ex. skatteberäkningens poster efter godkännande, och när kvitton eller fakturor ska kopplas direkt via document_ids eller underlag_ids. Ska verifikatet hänvisa till källor (basis), använd book_voucher; ska en människa granska först, använd propose_voucher. Returnerar verifikatets id, serie och nummer. Bieffekt: verifikatet postas direkt. Koden validerar att summan blir 0 och att det finns minst två rader, och ett satt bokföringstak får inte överstigas. Underlag i annan valuta än SEK: gissa aldrig växelkursen. Fråga användaren efter kursen (SEK per 1 enhet) eller SEK-beloppet (t.ex. det som drogs från kontot), räkna raderna i SEK och ange currency, foreign_amount_minor och fx_rate eller total_sek_ore, så dokumenteras kursen på verifikatet. Ett datum mer än 30 dagar fram kräver confirm=true efter att användaren bekräftat datumet. Kräver behörigheten book. rows: [{konto, belopp_ore, text?, vat_code?}], t.ex. [{\"konto\": 6110, \"belopp_ore\": 12500}, {\"konto\": 1930, \"belopp_ore\": -12500}] (account och amount_ore går också, liksom debit_ore/credit_ore som i propose_voucher).",
+        "description": "Bokför ett verifikat i huvudboken med tecknade belopp (debet positivt, kredit negativt), som när en människa använder bokföringsformuläret i appen. Använd för fristående bokningar, t.ex. skatteberäkningens poster efter godkännande, och när kvitton eller fakturor ska kopplas direkt via document_ids eller underlag_ids. Ska verifikatet hänvisa till källor (basis), använd book_voucher; ska en människa granska först, använd propose_voucher. Returnerar verifikatets id, serie och nummer. Bieffekt: verifikatet postas direkt. Koden validerar att summan blir 0 och att det finns minst två rader, och ett satt bokföringstak får inte överstigas. Underlag i annan valuta än SEK: gissa aldrig växelkursen. Fråga användaren efter kursen (SEK per 1 enhet) eller SEK-beloppet (t.ex. det som drogs från kontot), räkna raderna i SEK och ange currency, foreign_amount_minor och fx_rate eller total_sek_ore, så dokumenteras kursen på verifikatet. Ett datum mer än 30 dagar fram kräver confirm=true efter att användaren bekräftat datumet. Kräver behörigheten book. rows: [{konto, belopp_ore, text?, vat_code?, project?, cost_center?}] (project = projektnummer ur list_projects, cost_center = kostnadsställe ur list_cost_centers), t.ex. [{\"konto\": 6110, \"belopp_ore\": 12500}, {\"konto\": 1930, \"belopp_ore\": -12500}] (account och amount_ore går också, liksom debit_ore/credit_ore som i propose_voucher). series (default A) är en av bolagets aktiva serier ur list_voucher_series.",
         "x-kvickd-read-only": false,
         "x-kvickd-mcp-tool": "create_voucher",
         "responses": {
@@ -15352,7 +15448,7 @@
           "Verktyg (som MCP)"
         ],
         "summary": "Bokför verifikat med underlag",
-        "description": "Bokför ett verifikat i huvudboken med tecknade belopp (debet positivt, kredit negativt), som när en människa använder bokföringsformuläret i appen. Använd för fristående bokningar, t.ex. skatteberäkningens poster efter godkännande, och när kvitton eller fakturor ska kopplas direkt via document_ids eller underlag_ids. Ska verifikatet hänvisa till källor (basis), använd book_voucher; ska en människa granska först, använd propose_voucher. Returnerar verifikatets id, serie och nummer. Bieffekt: verifikatet postas direkt. Koden validerar att summan blir 0 och att det finns minst två rader, och ett satt bokföringstak får inte överstigas. Underlag i annan valuta än SEK: gissa aldrig växelkursen. Fråga användaren efter kursen (SEK per 1 enhet) eller SEK-beloppet (t.ex. det som drogs från kontot), räkna raderna i SEK och ange currency, foreign_amount_minor och fx_rate eller total_sek_ore, så dokumenteras kursen på verifikatet. Ett datum mer än 30 dagar fram kräver confirm=true efter att användaren bekräftat datumet. Kräver behörigheten book. rows: [{konto, belopp_ore, text?, vat_code?}], t.ex. [{\"konto\": 6110, \"belopp_ore\": 12500}, {\"konto\": 1930, \"belopp_ore\": -12500}] (account och amount_ore går också, liksom debit_ore/credit_ore som i propose_voucher).",
+        "description": "Bokför ett verifikat i huvudboken med tecknade belopp (debet positivt, kredit negativt), som när en människa använder bokföringsformuläret i appen. Använd för fristående bokningar, t.ex. skatteberäkningens poster efter godkännande, och när kvitton eller fakturor ska kopplas direkt via document_ids eller underlag_ids. Ska verifikatet hänvisa till källor (basis), använd book_voucher; ska en människa granska först, använd propose_voucher. Returnerar verifikatets id, serie och nummer. Bieffekt: verifikatet postas direkt. Koden validerar att summan blir 0 och att det finns minst två rader, och ett satt bokföringstak får inte överstigas. Underlag i annan valuta än SEK: gissa aldrig växelkursen. Fråga användaren efter kursen (SEK per 1 enhet) eller SEK-beloppet (t.ex. det som drogs från kontot), räkna raderna i SEK och ange currency, foreign_amount_minor och fx_rate eller total_sek_ore, så dokumenteras kursen på verifikatet. Ett datum mer än 30 dagar fram kräver confirm=true efter att användaren bekräftat datumet. Kräver behörigheten book. rows: [{konto, belopp_ore, text?, vat_code?, project?, cost_center?}] (project = projektnummer ur list_projects, cost_center = kostnadsställe ur list_cost_centers), t.ex. [{\"konto\": 6110, \"belopp_ore\": 12500}, {\"konto\": 1930, \"belopp_ore\": -12500}] (account och amount_ore går också, liksom debit_ore/credit_ore som i propose_voucher). series (default A) är en av bolagets aktiva serier ur list_voucher_series.",
         "x-kvickd-read-only": false,
         "parameters": [
           {
@@ -21120,7 +21216,7 @@
           "Bokföring och huvudbok"
         ],
         "summary": "Ändra verifikatförslag",
-        "description": "Ändra ett väntande verifikatförslag (draft) innan det godkänns. Kräver behörigheten 'reconcile'. Argument: orgnr, draft_id; valfritt date (YYYY-MM-DD), series, text, lines, note. Rader: [{account, debit_ore, credit_ore, text?}] i öre med exakt ett belopp skilt från noll per rad, eller [{account, amount_ore, text?}] med tecken (debet positivt, kredit negativt). Raderna kommer tillbaka med båda formaten från list_voucher_drafts och get_voucher.",
+        "description": "Ändra ett väntande verifikatförslag (draft) innan det godkänns. Kräver behörigheten 'reconcile'. Argument: orgnr, draft_id; valfritt date (YYYY-MM-DD), series, text, lines, note. Rader: [{account, debit_ore, credit_ore, text?, project?, cost_center?}] i öre med exakt ett belopp skilt från noll per rad, eller [{account, amount_ore, text?, project?, cost_center?}] med tecken (debet positivt, kredit negativt). project är ett projektnummer ur list_projects och cost_center ett kostnadsställe ur list_cost_centers (båda valfria). vat_code (valfri) för raden till en annan momsruta än kontots: MP1-MP3 (05), UTT (06), VMB (07), HYR (08), IVEU/ITEU/ITU/IVOS/ITOS (20-24), FVEU (35), FVEX (36), TPI/TPF (37/38), FTEU (39), FTU (40), FOS (41), MF (42), IMP (50) eller EJ (ingen ruta). Raderna kommer tillbaka med båda formaten från list_voucher_drafts och get_voucher. series (default A) är en av bolagets aktiva serier ur list_voucher_series.",
         "x-kvickd-read-only": false,
         "x-kvickd-mcp-tool": "edit_voucher_draft",
         "responses": {
@@ -21359,7 +21455,7 @@
           "Verktyg (som MCP)"
         ],
         "summary": "Ändra verifikatförslag",
-        "description": "Ändra ett väntande verifikatförslag (draft) innan det godkänns. Kräver behörigheten 'reconcile'. Argument: orgnr, draft_id; valfritt date (YYYY-MM-DD), series, text, lines, note. Rader: [{account, debit_ore, credit_ore, text?}] i öre med exakt ett belopp skilt från noll per rad, eller [{account, amount_ore, text?}] med tecken (debet positivt, kredit negativt). Raderna kommer tillbaka med båda formaten från list_voucher_drafts och get_voucher.",
+        "description": "Ändra ett väntande verifikatförslag (draft) innan det godkänns. Kräver behörigheten 'reconcile'. Argument: orgnr, draft_id; valfritt date (YYYY-MM-DD), series, text, lines, note. Rader: [{account, debit_ore, credit_ore, text?, project?, cost_center?}] i öre med exakt ett belopp skilt från noll per rad, eller [{account, amount_ore, text?, project?, cost_center?}] med tecken (debet positivt, kredit negativt). project är ett projektnummer ur list_projects och cost_center ett kostnadsställe ur list_cost_centers (båda valfria). vat_code (valfri) för raden till en annan momsruta än kontots: MP1-MP3 (05), UTT (06), VMB (07), HYR (08), IVEU/ITEU/ITU/IVOS/ITOS (20-24), FVEU (35), FVEX (36), TPI/TPF (37/38), FTEU (39), FTU (40), FOS (41), MF (42), IMP (50) eller EJ (ingen ruta). Raderna kommer tillbaka med båda formaten från list_voucher_drafts och get_voucher. series (default A) är en av bolagets aktiva serier ur list_voucher_series.",
         "x-kvickd-read-only": false,
         "parameters": [
           {
@@ -21591,7 +21687,7 @@
           "Rapporter"
         ],
         "summary": "Exportera rapport",
-        "description": "Generera kvickds riktiga rapport som fil (pdf eller xlsx) att ladda ner eller dela, med bolagsnamn och korrekt svenska. Använd det här i stället för att bygga en egen PDF. kind ∈ {resultatrakning, balansrakning, huvudbok, momsrapport, leverantorsreskontra, kundreskontra}. Datum: resultatrakning/huvudbok/momsrapport tar start+end; balansrakning/leverantorsreskontra/kundreskontra tar balansdag (alla YYYY-MM-DD). Scope view. Returnerar filen base64-kodad (content_base64 + filename + media_type).",
+        "description": "Generera kvickds riktiga rapport som fil (pdf eller xlsx) att ladda ner eller dela, med bolagsnamn och korrekt svenska. Använd det här i stället för att bygga en egen PDF. kind ∈ {resultatrakning, balansrakning, huvudbok, momsrapport, leverantorsreskontra, kundreskontra, projekt, kostnadsstalle} (projekt och kostnadsstalle = resultat per projekt respektive kostnadsställe). Datum: resultatrakning/huvudbok/momsrapport/projekt/kostnadsstalle tar start+end; balansrakning/leverantorsreskontra/kundreskontra tar balansdag (alla YYYY-MM-DD). Scope view. Returnerar filen base64-kodad (content_base64 + filename + media_type).",
         "x-kvickd-read-only": true,
         "x-kvickd-mcp-tool": "export_report",
         "responses": {
@@ -21798,7 +21894,7 @@
           "Verktyg (som MCP)"
         ],
         "summary": "Exportera rapport",
-        "description": "Generera kvickds riktiga rapport som fil (pdf eller xlsx) att ladda ner eller dela, med bolagsnamn och korrekt svenska. Använd det här i stället för att bygga en egen PDF. kind ∈ {resultatrakning, balansrakning, huvudbok, momsrapport, leverantorsreskontra, kundreskontra}. Datum: resultatrakning/huvudbok/momsrapport tar start+end; balansrakning/leverantorsreskontra/kundreskontra tar balansdag (alla YYYY-MM-DD). Scope view. Returnerar filen base64-kodad (content_base64 + filename + media_type).",
+        "description": "Generera kvickds riktiga rapport som fil (pdf eller xlsx) att ladda ner eller dela, med bolagsnamn och korrekt svenska. Använd det här i stället för att bygga en egen PDF. kind ∈ {resultatrakning, balansrakning, huvudbok, momsrapport, leverantorsreskontra, kundreskontra, projekt, kostnadsstalle} (projekt och kostnadsstalle = resultat per projekt respektive kostnadsställe). Datum: resultatrakning/huvudbok/momsrapport/projekt/kostnadsstalle tar start+end; balansrakning/leverantorsreskontra/kundreskontra tar balansdag (alla YYYY-MM-DD). Scope view. Returnerar filen base64-kodad (content_base64 + filename + media_type).",
         "x-kvickd-read-only": true,
         "parameters": [],
         "requestBody": {
@@ -24484,7 +24580,7 @@
           "Kundfakturor"
         ],
         "summary": "Ändra kundfaktura",
-        "description": "Ändra en EJ bokförd kundfaktura (utkast). Bara medskickade fält ändras. Med lines ersätts raderna och total/moms räknas om (per momssats, se create_customer_invoice; skickade total_ore/vat_ore kontrolleras). Scope reconcile. Argument: orgnr, invoice_id; valfritt customer_name, invoice_number, ocr, invoice_date, due_date, total_ore, vat_ore, currency, income_account, rounding_ore, lines, customer_orgnr, customer_address, customer_email, customer_reference, payment_terms, service_description, seller_address, seller_bank, seller_iban, seller_bic, seller_bankgiro, seller_contact, customer_vat_number, customer_country, vat_mode (normal, eu_tjanster, eu_varor; se create_customer_invoice), show_late_interest (false döljer villkoret om dröjsmålsränta på just den här fakturan, true tar bort döljningen; har bolaget dolt villkoret syns det inte ändå), husarbete (ROT/RUT, samma form som i create_customer_invoice; {type: \"\"} tar bort husarbetet). Köpare som redan finns på fakturan behåller sitt personnummer: utelämna buyers för att behålla dem (avdraget räknas då om), eller hänvisa till en köpare med namn eller det maskerade personnumret ur svaret (t.ex. 19850312-XXXX). Fullständiga personnummer tas inte emot; de läggs in i Kvickd under Kundfakturor (Redigera fakturan). Ändras raderna utan att husarbete skickas med behålls beloppen om de ryms, annars sänks avdraget till högsta möjliga.",
+        "description": "Ändra en EJ bokförd kundfaktura (utkast). Bara medskickade fält ändras. Med lines ersätts raderna och total/moms räknas om (per momssats, se create_customer_invoice; skickade total_ore/vat_ore kontrolleras). Scope reconcile. Argument: orgnr, invoice_id; valfritt customer_name, invoice_number, ocr, invoice_date, due_date, total_ore, vat_ore, currency, income_account, rounding_ore, lines, customer_orgnr, customer_address, customer_email, customer_reference, payment_terms, service_description, seller_address, seller_bank, seller_iban, seller_bic, seller_bankgiro, seller_contact, customer_vat_number, customer_country, vat_mode (normal, eu_tjanster, eu_varor; se create_customer_invoice), show_late_interest (false döljer villkoret om dröjsmålsränta på just den här fakturan, true tar bort döljningen; har bolaget dolt villkoret syns det inte ändå), husarbete (ROT/RUT, samma form som i create_customer_invoice; {type: \"\"} tar bort husarbetet). Köpare som redan finns på fakturan behåller sitt personnummer: utelämna buyers för att behålla dem (avdraget räknas då om), eller hänvisa till en köpare med namn eller det maskerade personnumret ur svaret (t.ex. 19850312-XXXX). Fullständiga personnummer tas inte emot; de läggs in i Kvickd under Kundfakturor (Redigera fakturan). Ändras raderna utan att husarbete skickas med behålls beloppen om de ryms, annars sänks avdraget till högsta möjliga. project: projektnummer ur list_projects, cost_center: kostnadsställe ur list_cost_centers; tom sträng tar bort det.",
         "x-kvickd-read-only": false,
         "x-kvickd-mcp-tool": "update_customer_invoice",
         "responses": {
@@ -24952,6 +25048,30 @@
                     ],
                     "default": null,
                     "title": "Show Late Interest"
+                  },
+                  "project": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Project"
+                  },
+                  "cost_center": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Cost Center"
                   }
                 },
                 "title": "update_customer_invoiceArguments",
@@ -28935,7 +29055,7 @@
           "Leverantörsfakturor"
         ],
         "summary": "Ändra leverantörsfaktura",
-        "description": "Ändra en ännu ej bokförd leverantörsfaktura (bara medskickade fält ändras). Med lines ([{account, net_ore, vat_rate, description?}]) ersätts raderna och total/moms räknas om (skickade total_ore/vat_ore som i create_supplier_invoice); document_id kopplar/ändrar fakturans underlag (PDF) i efterhand. Scope reconcile. Argument: orgnr, invoice_id; valfritt supplier_name, invoice_number, ocr, invoice_date, due_date, total_ore, vat_ore, currency, expense_account, document_id, lines, rounding_ore, fx_rate, total_sek_ore (annan valuta: belopp i fakturans valuta, kurs eller SEK-belopp från ANVÄNDAREN).",
+        "description": "Ändra en ännu ej bokförd leverantörsfaktura (bara medskickade fält ändras). Med lines ([{account, net_ore, vat_rate, description?}]) ersätts raderna och total/moms räknas om (skickade total_ore/vat_ore som i create_supplier_invoice); document_id kopplar/ändrar fakturans underlag (PDF) i efterhand. Scope reconcile. Argument: orgnr, invoice_id; valfritt supplier_name, invoice_number, ocr, invoice_date, due_date, total_ore, vat_ore, currency, expense_account, document_id, lines, rounding_ore, fx_rate, total_sek_ore (annan valuta: belopp i fakturans valuta, kurs eller SEK-belopp från ANVÄNDAREN), project (projektnummer ur list_projects) och cost_center (kostnadsställe ur list_cost_centers); tom sträng tar bort det.",
         "x-kvickd-read-only": false,
         "x-kvickd-mcp-tool": "update_supplier_invoice",
         "responses": {
@@ -29237,6 +29357,30 @@
                     ],
                     "default": null,
                     "title": "Total Sek Ore"
+                  },
+                  "project": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Project"
+                  },
+                  "cost_center": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Cost Center"
                   }
                 },
                 "title": "update_supplier_invoiceArguments",
@@ -33206,6 +33350,371 @@
         }
       }
     },
+    "/api/v1/companies/{orgnr}/cost-centers": {
+      "get": {
+        "operationId": "list_cost_centers",
+        "tags": [
+          "Bokföring och huvudbok"
+        ],
+        "summary": "Lista kostnadsställen",
+        "description": "Listar bolagets kostnadsställen (resultatenheter, t.ex. avdelningar eller butiker) med intäkter, kostnader och resultat för ett räkenskapsår, plus summan för rader utan kostnadsställe. Med cost_center returneras också dess verifikatrader. Använd numret i cost_center på verifikatrader och fakturor. Intäkter är klass 3 och kostnader klass 4-8, i öre. Argument: orgnr; valfritt year (räkenskapsårets slutår, annars innevarande) och cost_center. Läser bara, ändrar inget. Kräver behörigheten view.",
+        "x-kvickd-read-only": true,
+        "x-kvickd-mcp-tool": "list_cost_centers",
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "orgnr",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+              "title": "Orgnr",
+              "type": "string"
+            }
+          },
+          {
+            "name": "year",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Räkenskapsår (slutåret), t.ex. 2026. Utelämnat: innevarande räkenskapsår.",
+              "title": "Year"
+            },
+            "description": "Räkenskapsår (slutåret), t.ex. 2026. Utelämnat: innevarande räkenskapsår."
+          },
+          {
+            "name": "cost_center",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Valfritt nummer på ett kostnadsställe: tar med dess verifikatrader.",
+              "title": "Cost Center"
+            },
+            "description": "Valfritt nummer på ett kostnadsställe: tar med dess verifikatrader."
+          }
+        ]
+      }
+    },
+    "/api/v1/tools/list_cost_centers": {
+      "post": {
+        "operationId": "tool_list_cost_centers",
+        "tags": [
+          "Verktyg (som MCP)"
+        ],
+        "summary": "Lista kostnadsställen",
+        "description": "Listar bolagets kostnadsställen (resultatenheter, t.ex. avdelningar eller butiker) med intäkter, kostnader och resultat för ett räkenskapsår, plus summan för rader utan kostnadsställe. Med cost_center returneras också dess verifikatrader. Använd numret i cost_center på verifikatrader och fakturor. Intäkter är klass 3 och kostnader klass 4-8, i öre. Argument: orgnr; valfritt year (räkenskapsårets slutår, annars innevarande) och cost_center. Läser bara, ändrar inget. Kräver behörigheten view.",
+        "x-kvickd-read-only": true,
+        "parameters": [],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "orgnr": {
+                    "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+                    "title": "Orgnr",
+                    "type": "string"
+                  },
+                  "year": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Räkenskapsår (slutåret), t.ex. 2026. Utelämnat: innevarande räkenskapsår.",
+                    "title": "Year"
+                  },
+                  "cost_center": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Valfritt nummer på ett kostnadsställe: tar med dess verifikatrader.",
+                    "title": "Cost Center"
+                  }
+                },
+                "required": [
+                  "orgnr"
+                ],
+                "title": "list_cost_centersArguments",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/tools/list_customer_invoices": {
       "post": {
         "operationId": "tool_list_customer_invoices",
@@ -36674,6 +37183,371 @@
         }
       }
     },
+    "/api/v1/companies/{orgnr}/projects": {
+      "get": {
+        "operationId": "list_projects",
+        "tags": [
+          "Bokföring och huvudbok"
+        ],
+        "summary": "Lista projekt",
+        "description": "Listar bolagets projekt (projektredovisning) med intäkter, kostnader och resultat för ett räkenskapsår, plus summan för rader utan projekt. Med project returneras också projektets verifikatrader. Använd projektnumret i project på verifikatrader (book_voucher, create_voucher, propose_voucher) och på fakturor. Intäkter är klass 3 och kostnader klass 4-8, i öre. Argument: orgnr; valfritt year (räkenskapsårets slutår, annars innevarande) och project. Läser bara, ändrar inget. Kräver behörigheten view.",
+        "x-kvickd-read-only": true,
+        "x-kvickd-mcp-tool": "list_projects",
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "orgnr",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+              "title": "Orgnr",
+              "type": "string"
+            }
+          },
+          {
+            "name": "year",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Räkenskapsår (slutåret), t.ex. 2026. Utelämnat: innevarande räkenskapsår.",
+              "title": "Year"
+            },
+            "description": "Räkenskapsår (slutåret), t.ex. 2026. Utelämnat: innevarande räkenskapsår."
+          },
+          {
+            "name": "project",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Valfritt projektnummer: tar med projektets verifikatrader.",
+              "title": "Project"
+            },
+            "description": "Valfritt projektnummer: tar med projektets verifikatrader."
+          }
+        ]
+      }
+    },
+    "/api/v1/tools/list_projects": {
+      "post": {
+        "operationId": "tool_list_projects",
+        "tags": [
+          "Verktyg (som MCP)"
+        ],
+        "summary": "Lista projekt",
+        "description": "Listar bolagets projekt (projektredovisning) med intäkter, kostnader och resultat för ett räkenskapsår, plus summan för rader utan projekt. Med project returneras också projektets verifikatrader. Använd projektnumret i project på verifikatrader (book_voucher, create_voucher, propose_voucher) och på fakturor. Intäkter är klass 3 och kostnader klass 4-8, i öre. Argument: orgnr; valfritt year (räkenskapsårets slutår, annars innevarande) och project. Läser bara, ändrar inget. Kräver behörigheten view.",
+        "x-kvickd-read-only": true,
+        "parameters": [],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "orgnr": {
+                    "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+                    "title": "Orgnr",
+                    "type": "string"
+                  },
+                  "year": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Räkenskapsår (slutåret), t.ex. 2026. Utelämnat: innevarande räkenskapsår.",
+                    "title": "Year"
+                  },
+                  "project": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Valfritt projektnummer: tar med projektets verifikatrader.",
+                    "title": "Project"
+                  }
+                },
+                "required": [
+                  "orgnr"
+                ],
+                "title": "list_projectsArguments",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/tools/list_proposals": {
       "post": {
         "operationId": "tool_list_proposals",
@@ -38167,7 +39041,7 @@
           "Bokföring och huvudbok"
         ],
         "summary": "Föreslå verifikat för attest",
-        "description": "Lägger ett verifikatförslag i kön Väntande verifikat, där en människa godkänner eller avvisar det innan något bokförs. Använd när användaren vill granska först eller när konteringen är osäker. För att bokföra direkt, använd book_voucher eller create_voucher; för en justering som hör till en avstämning (bilaga), använd create_proposal. Returnerar draft_id, serie, datum och status pending. Bieffekt: inget bokförs. Förslaget godkänns med approve_voucher_draft, ändras med edit_voucher_draft och avvisas med reject_voucher_draft. Underlag i annan valuta än SEK: gissa aldrig växelkursen. Fråga användaren efter kursen (SEK per 1 enhet) eller SEK-beloppet (t.ex. det som drogs från kontot), räkna raderna i SEK och ange currency, foreign_amount_minor och fx_rate eller total_sek_ore, så dokumenteras kursen på verifikatet. Underlag: underlag_ids (underlagspoolen) och document_ids (inkorgen, dokumentarkivet eller en stor fil uppladdad med create_underlag_upload) kopplas till förslaget och följer med till verifikatet (document_ids kräver även behörigheten upload). Rader: [{account, debit_ore, credit_ore, text?}] i öre med exakt ett belopp skilt från noll per rad, eller [{account, amount_ore, text?}] med tecken (debet positivt, kredit negativt). Raderna kommer tillbaka med båda formaten från list_voucher_drafts och get_voucher. external_ref: valfri egen referens från ditt system (t.ex. \"bokning-812\", högst 200 tecken), unik per bolag. Finns referensen redan på ett verifikat eller ett väntande förslag med samma datum och rader skapas inget nytt; svaret är det befintliga med duplicate=true, så ett omförsök ger ingen dubblett. Samma referens med annat innehåll är ett fel och inget skapas. Ett avvisat förslag frigör referensen. Slå upp med find_voucher. Kräver behörigheten reconcile.",
+        "description": "Lägger ett verifikatförslag i kön Väntande verifikat, där en människa godkänner eller avvisar det innan något bokförs. Använd när användaren vill granska först eller när konteringen är osäker. För att bokföra direkt, använd book_voucher eller create_voucher; för en justering som hör till en avstämning (bilaga), använd create_proposal. Returnerar draft_id, serie, datum och status pending. Bieffekt: inget bokförs. Förslaget godkänns med approve_voucher_draft, ändras med edit_voucher_draft och avvisas med reject_voucher_draft. Underlag i annan valuta än SEK: gissa aldrig växelkursen. Fråga användaren efter kursen (SEK per 1 enhet) eller SEK-beloppet (t.ex. det som drogs från kontot), räkna raderna i SEK och ange currency, foreign_amount_minor och fx_rate eller total_sek_ore, så dokumenteras kursen på verifikatet. Underlag: underlag_ids (underlagspoolen) och document_ids (inkorgen, dokumentarkivet eller en stor fil uppladdad med create_underlag_upload) kopplas till förslaget och följer med till verifikatet (document_ids kräver även behörigheten upload). Rader: [{account, debit_ore, credit_ore, text?, project?, cost_center?}] i öre med exakt ett belopp skilt från noll per rad, eller [{account, amount_ore, text?, project?, cost_center?}] med tecken (debet positivt, kredit negativt). project är ett projektnummer ur list_projects och cost_center ett kostnadsställe ur list_cost_centers (båda valfria). vat_code (valfri) för raden till en annan momsruta än kontots: MP1-MP3 (05), UTT (06), VMB (07), HYR (08), IVEU/ITEU/ITU/IVOS/ITOS (20-24), FVEU (35), FVEX (36), TPI/TPF (37/38), FTEU (39), FTU (40), FOS (41), MF (42), IMP (50) eller EJ (ingen ruta). Raderna kommer tillbaka med båda formaten från list_voucher_drafts och get_voucher. series (default A) är en av bolagets aktiva serier ur list_voucher_series. external_ref: valfri egen referens från ditt system (t.ex. \"bokning-812\", högst 200 tecken), unik per bolag. Finns referensen redan på ett verifikat eller ett väntande förslag med samma datum och rader skapas inget nytt; svaret är det befintliga med duplicate=true, så ett omförsök ger ingen dubblett. Samma referens med annat innehåll är ett fel och inget skapas. Ett avvisat förslag frigör referensen. Slå upp med find_voucher. Kräver behörigheten reconcile.",
         "x-kvickd-read-only": false,
         "x-kvickd-mcp-tool": "propose_voucher",
         "responses": {
@@ -38479,6 +39353,322 @@
                   "orgnr"
                 ],
                 "title": "list_voucher_draftsArguments",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/companies/{orgnr}/voucher-series": {
+      "get": {
+        "operationId": "list_voucher_series",
+        "tags": [
+          "Bokföring och huvudbok"
+        ],
+        "summary": "Lista verifikationsserier",
+        "description": "Listar bolagets verifikationsserier: Kvickds serier (A Manuellt, F Leverantörsfaktura, B Bokslut, K Kundfaktura, L Lön, M Moms) med bolagets eget namn om det ändrats, och bolagets egna serier. Använd koden som series när du bokför (book_voucher, create_voucher, propose_voucher); bara aktiva serier går att bokföra i. Med include_inactive tas inaktiverade egna serier med. Läser bara, ändrar inget. Kräver behörigheten view.",
+        "x-kvickd-read-only": true,
+        "x-kvickd-mcp-tool": "list_voucher_series",
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "orgnr",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+              "title": "Orgnr",
+              "type": "string"
+            }
+          },
+          {
+            "name": "include_inactive",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Include Inactive",
+              "type": "boolean"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/tools/list_voucher_series": {
+      "post": {
+        "operationId": "tool_list_voucher_series",
+        "tags": [
+          "Verktyg (som MCP)"
+        ],
+        "summary": "Lista verifikationsserier",
+        "description": "Listar bolagets verifikationsserier: Kvickds serier (A Manuellt, F Leverantörsfaktura, B Bokslut, K Kundfaktura, L Lön, M Moms) med bolagets eget namn om det ändrats, och bolagets egna serier. Använd koden som series när du bokför (book_voucher, create_voucher, propose_voucher); bara aktiva serier går att bokföra i. Med include_inactive tas inaktiverade egna serier med. Läser bara, ändrar inget. Kräver behörigheten view.",
+        "x-kvickd-read-only": true,
+        "parameters": [],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "orgnr": {
+                    "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+                    "title": "Orgnr",
+                    "type": "string"
+                  },
+                  "include_inactive": {
+                    "default": false,
+                    "title": "Include Inactive",
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "orgnr"
+                ],
+                "title": "list_voucher_seriesArguments",
                 "type": "object"
               }
             }
@@ -42640,7 +43830,7 @@
           "Verktyg (som MCP)"
         ],
         "summary": "Föreslå verifikat för attest",
-        "description": "Lägger ett verifikatförslag i kön Väntande verifikat, där en människa godkänner eller avvisar det innan något bokförs. Använd när användaren vill granska först eller när konteringen är osäker. För att bokföra direkt, använd book_voucher eller create_voucher; för en justering som hör till en avstämning (bilaga), använd create_proposal. Returnerar draft_id, serie, datum och status pending. Bieffekt: inget bokförs. Förslaget godkänns med approve_voucher_draft, ändras med edit_voucher_draft och avvisas med reject_voucher_draft. Underlag i annan valuta än SEK: gissa aldrig växelkursen. Fråga användaren efter kursen (SEK per 1 enhet) eller SEK-beloppet (t.ex. det som drogs från kontot), räkna raderna i SEK och ange currency, foreign_amount_minor och fx_rate eller total_sek_ore, så dokumenteras kursen på verifikatet. Underlag: underlag_ids (underlagspoolen) och document_ids (inkorgen, dokumentarkivet eller en stor fil uppladdad med create_underlag_upload) kopplas till förslaget och följer med till verifikatet (document_ids kräver även behörigheten upload). Rader: [{account, debit_ore, credit_ore, text?}] i öre med exakt ett belopp skilt från noll per rad, eller [{account, amount_ore, text?}] med tecken (debet positivt, kredit negativt). Raderna kommer tillbaka med båda formaten från list_voucher_drafts och get_voucher. external_ref: valfri egen referens från ditt system (t.ex. \"bokning-812\", högst 200 tecken), unik per bolag. Finns referensen redan på ett verifikat eller ett väntande förslag med samma datum och rader skapas inget nytt; svaret är det befintliga med duplicate=true, så ett omförsök ger ingen dubblett. Samma referens med annat innehåll är ett fel och inget skapas. Ett avvisat förslag frigör referensen. Slå upp med find_voucher. Kräver behörigheten reconcile.",
+        "description": "Lägger ett verifikatförslag i kön Väntande verifikat, där en människa godkänner eller avvisar det innan något bokförs. Använd när användaren vill granska först eller när konteringen är osäker. För att bokföra direkt, använd book_voucher eller create_voucher; för en justering som hör till en avstämning (bilaga), använd create_proposal. Returnerar draft_id, serie, datum och status pending. Bieffekt: inget bokförs. Förslaget godkänns med approve_voucher_draft, ändras med edit_voucher_draft och avvisas med reject_voucher_draft. Underlag i annan valuta än SEK: gissa aldrig växelkursen. Fråga användaren efter kursen (SEK per 1 enhet) eller SEK-beloppet (t.ex. det som drogs från kontot), räkna raderna i SEK och ange currency, foreign_amount_minor och fx_rate eller total_sek_ore, så dokumenteras kursen på verifikatet. Underlag: underlag_ids (underlagspoolen) och document_ids (inkorgen, dokumentarkivet eller en stor fil uppladdad med create_underlag_upload) kopplas till förslaget och följer med till verifikatet (document_ids kräver även behörigheten upload). Rader: [{account, debit_ore, credit_ore, text?, project?, cost_center?}] i öre med exakt ett belopp skilt från noll per rad, eller [{account, amount_ore, text?, project?, cost_center?}] med tecken (debet positivt, kredit negativt). project är ett projektnummer ur list_projects och cost_center ett kostnadsställe ur list_cost_centers (båda valfria). vat_code (valfri) för raden till en annan momsruta än kontots: MP1-MP3 (05), UTT (06), VMB (07), HYR (08), IVEU/ITEU/ITU/IVOS/ITOS (20-24), FVEU (35), FVEX (36), TPI/TPF (37/38), FTEU (39), FTU (40), FOS (41), MF (42), IMP (50) eller EJ (ingen ruta). Raderna kommer tillbaka med båda formaten från list_voucher_drafts och get_voucher. series (default A) är en av bolagets aktiva serier ur list_voucher_series. external_ref: valfri egen referens från ditt system (t.ex. \"bokning-812\", högst 200 tecken), unik per bolag. Finns referensen redan på ett verifikat eller ett väntande förslag med samma datum och rader skapas inget nytt; svaret är det befintliga med duplicate=true, så ett omförsök ger ingen dubblett. Samma referens med annat innehåll är ett fel och inget skapas. Ett avvisat förslag frigör referensen. Slå upp med find_voucher. Kräver behörigheten reconcile.",
         "x-kvickd-read-only": false,
         "parameters": [
           {
@@ -57630,7 +58820,7 @@
           "Verktyg (som MCP)"
         ],
         "summary": "Ändra kundfaktura",
-        "description": "Ändra en EJ bokförd kundfaktura (utkast). Bara medskickade fält ändras. Med lines ersätts raderna och total/moms räknas om (per momssats, se create_customer_invoice; skickade total_ore/vat_ore kontrolleras). Scope reconcile. Argument: orgnr, invoice_id; valfritt customer_name, invoice_number, ocr, invoice_date, due_date, total_ore, vat_ore, currency, income_account, rounding_ore, lines, customer_orgnr, customer_address, customer_email, customer_reference, payment_terms, service_description, seller_address, seller_bank, seller_iban, seller_bic, seller_bankgiro, seller_contact, customer_vat_number, customer_country, vat_mode (normal, eu_tjanster, eu_varor; se create_customer_invoice), show_late_interest (false döljer villkoret om dröjsmålsränta på just den här fakturan, true tar bort döljningen; har bolaget dolt villkoret syns det inte ändå), husarbete (ROT/RUT, samma form som i create_customer_invoice; {type: \"\"} tar bort husarbetet). Köpare som redan finns på fakturan behåller sitt personnummer: utelämna buyers för att behålla dem (avdraget räknas då om), eller hänvisa till en köpare med namn eller det maskerade personnumret ur svaret (t.ex. 19850312-XXXX). Fullständiga personnummer tas inte emot; de läggs in i Kvickd under Kundfakturor (Redigera fakturan). Ändras raderna utan att husarbete skickas med behålls beloppen om de ryms, annars sänks avdraget till högsta möjliga.",
+        "description": "Ändra en EJ bokförd kundfaktura (utkast). Bara medskickade fält ändras. Med lines ersätts raderna och total/moms räknas om (per momssats, se create_customer_invoice; skickade total_ore/vat_ore kontrolleras). Scope reconcile. Argument: orgnr, invoice_id; valfritt customer_name, invoice_number, ocr, invoice_date, due_date, total_ore, vat_ore, currency, income_account, rounding_ore, lines, customer_orgnr, customer_address, customer_email, customer_reference, payment_terms, service_description, seller_address, seller_bank, seller_iban, seller_bic, seller_bankgiro, seller_contact, customer_vat_number, customer_country, vat_mode (normal, eu_tjanster, eu_varor; se create_customer_invoice), show_late_interest (false döljer villkoret om dröjsmålsränta på just den här fakturan, true tar bort döljningen; har bolaget dolt villkoret syns det inte ändå), husarbete (ROT/RUT, samma form som i create_customer_invoice; {type: \"\"} tar bort husarbetet). Köpare som redan finns på fakturan behåller sitt personnummer: utelämna buyers för att behålla dem (avdraget räknas då om), eller hänvisa till en köpare med namn eller det maskerade personnumret ur svaret (t.ex. 19850312-XXXX). Fullständiga personnummer tas inte emot; de läggs in i Kvickd under Kundfakturor (Redigera fakturan). Ändras raderna utan att husarbete skickas med behålls beloppen om de ryms, annars sänks avdraget till högsta möjliga. project: projektnummer ur list_projects, cost_center: kostnadsställe ur list_cost_centers; tom sträng tar bort det.",
         "x-kvickd-read-only": false,
         "parameters": [
           {
@@ -57996,6 +59186,30 @@
                     ],
                     "default": null,
                     "title": "Show Late Interest"
+                  },
+                  "project": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Project"
+                  },
+                  "cost_center": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Cost Center"
                   }
                 },
                 "required": [
@@ -59105,7 +60319,7 @@
           "Verktyg (som MCP)"
         ],
         "summary": "Ändra leverantörsfaktura",
-        "description": "Ändra en ännu ej bokförd leverantörsfaktura (bara medskickade fält ändras). Med lines ([{account, net_ore, vat_rate, description?}]) ersätts raderna och total/moms räknas om (skickade total_ore/vat_ore som i create_supplier_invoice); document_id kopplar/ändrar fakturans underlag (PDF) i efterhand. Scope reconcile. Argument: orgnr, invoice_id; valfritt supplier_name, invoice_number, ocr, invoice_date, due_date, total_ore, vat_ore, currency, expense_account, document_id, lines, rounding_ore, fx_rate, total_sek_ore (annan valuta: belopp i fakturans valuta, kurs eller SEK-belopp från ANVÄNDAREN).",
+        "description": "Ändra en ännu ej bokförd leverantörsfaktura (bara medskickade fält ändras). Med lines ([{account, net_ore, vat_rate, description?}]) ersätts raderna och total/moms räknas om (skickade total_ore/vat_ore som i create_supplier_invoice); document_id kopplar/ändrar fakturans underlag (PDF) i efterhand. Scope reconcile. Argument: orgnr, invoice_id; valfritt supplier_name, invoice_number, ocr, invoice_date, due_date, total_ore, vat_ore, currency, expense_account, document_id, lines, rounding_ore, fx_rate, total_sek_ore (annan valuta: belopp i fakturans valuta, kurs eller SEK-belopp från ANVÄNDAREN), project (projektnummer ur list_projects) och cost_center (kostnadsställe ur list_cost_centers); tom sträng tar bort det.",
         "x-kvickd-read-only": false,
         "parameters": [
           {
@@ -59305,6 +60519,30 @@
                     ],
                     "default": null,
                     "title": "Total Sek Ore"
+                  },
+                  "project": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Project"
+                  },
+                  "cost_center": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Cost Center"
                   }
                 },
                 "required": [
@@ -60062,7 +61300,7 @@
                       }
                     ],
                     "default": null,
-                    "description": "Valfritt: kontots momskod.",
+                    "description": "Valfritt: kontots momskod. VMB på ett försäljningskonto och på kontot för sålda eller inköpta varor ger ruta 07 (vinstmarginalbeskattning): nettot av kontona är vinstmarginalen exklusive moms.",
                     "title": "Vat Code"
                   },
                   "sru": {
@@ -60180,7 +61418,7 @@
                       }
                     ],
                     "default": null,
-                    "description": "Valfritt: kontots momskod.",
+                    "description": "Valfritt: kontots momskod. VMB på ett försäljningskonto och på kontot för sålda eller inköpta varor ger ruta 07 (vinstmarginalbeskattning): nettot av kontona är vinstmarginalen exklusive moms.",
                     "title": "Vat Code"
                   },
                   "sru": {
@@ -60204,6 +61442,409 @@
                   "type"
                 ],
                 "title": "upsert_accountArguments",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/companies/{orgnr}/cost-centers/{number}": {
+      "put": {
+        "operationId": "upsert_cost_center",
+        "tags": [
+          "Bokföring och huvudbok"
+        ],
+        "summary": "Skapa eller ändra kostnadsställe",
+        "description": "Lägger upp ett kostnadsställe eller ändrar ett befintligt (namn, eller avslutat/öppet). Ett avslutat kostnadsställe går inte att bokföra på, men finns kvar i rapporterna. Kostnadsställen används på verifikatrader (cost_center) och ger resultat per kostnadsställe i list_cost_centers. Fråga användaren om nummer och namn, hitta inte på dem. Argument: orgnr, number; name krävs för ett nytt kostnadsställe; valfritt active. Kräver behörigheten book.",
+        "x-kvickd-read-only": false,
+        "x-kvickd-mcp-tool": "upsert_cost_center",
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "name": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Kostnadsställets namn.",
+                    "title": "Name"
+                  },
+                  "active": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "false avslutar kostnadsstället, true öppnar det igen.",
+                    "title": "Active"
+                  }
+                },
+                "title": "upsert_cost_centerArguments",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "orgnr",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+              "title": "Orgnr",
+              "type": "string"
+            }
+          },
+          {
+            "name": "number",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "description": "Nummer, t.ex. \"10\" eller \"BUTIK-2\" (bokstäver, siffror, punkt, bindestreck och understreck, högst 40 tecken).",
+              "title": "Number",
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Valfri. Samma nyckel inom ett dygn ger samma svar i stället för att anropet körs igen."
+          }
+        ]
+      }
+    },
+    "/api/v1/tools/upsert_cost_center": {
+      "post": {
+        "operationId": "tool_upsert_cost_center",
+        "tags": [
+          "Verktyg (som MCP)"
+        ],
+        "summary": "Skapa eller ändra kostnadsställe",
+        "description": "Lägger upp ett kostnadsställe eller ändrar ett befintligt (namn, eller avslutat/öppet). Ett avslutat kostnadsställe går inte att bokföra på, men finns kvar i rapporterna. Kostnadsställen används på verifikatrader (cost_center) och ger resultat per kostnadsställe i list_cost_centers. Fråga användaren om nummer och namn, hitta inte på dem. Argument: orgnr, number; name krävs för ett nytt kostnadsställe; valfritt active. Kräver behörigheten book.",
+        "x-kvickd-read-only": false,
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Valfri. Samma nyckel inom ett dygn ger samma svar i stället för att anropet körs igen."
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "orgnr": {
+                    "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+                    "title": "Orgnr",
+                    "type": "string"
+                  },
+                  "number": {
+                    "description": "Nummer, t.ex. \"10\" eller \"BUTIK-2\" (bokstäver, siffror, punkt, bindestreck och understreck, högst 40 tecken).",
+                    "title": "Number",
+                    "type": "string"
+                  },
+                  "name": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Kostnadsställets namn.",
+                    "title": "Name"
+                  },
+                  "active": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "false avslutar kostnadsstället, true öppnar det igen.",
+                    "title": "Active"
+                  }
+                },
+                "required": [
+                  "orgnr",
+                  "number"
+                ],
+                "title": "upsert_cost_centerArguments",
                 "type": "object"
               }
             }
@@ -60562,6 +62203,816 @@
                   "orgnr"
                 ],
                 "title": "upsert_employeeArguments",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/companies/{orgnr}/projects/{number}": {
+      "put": {
+        "operationId": "upsert_project",
+        "tags": [
+          "Bokföring och huvudbok"
+        ],
+        "summary": "Skapa eller ändra projekt",
+        "description": "Lägger upp ett projekt eller ändrar ett befintligt (namn, eller avslutat/öppet). Ett avslutat projekt går inte att bokföra på, men finns kvar i rapporterna. Projekt används på verifikatrader (project) och ger resultat per projekt i list_projects. Fråga användaren om nummer och namn, hitta inte på dem. Argument: orgnr, number; name krävs för ett nytt projekt; valfritt active. Kräver behörigheten book.",
+        "x-kvickd-read-only": false,
+        "x-kvickd-mcp-tool": "upsert_project",
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "name": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Projektets namn.",
+                    "title": "Name"
+                  },
+                  "active": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "false avslutar projektet, true öppnar det igen.",
+                    "title": "Active"
+                  }
+                },
+                "title": "upsert_projectArguments",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "orgnr",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+              "title": "Orgnr",
+              "type": "string"
+            }
+          },
+          {
+            "name": "number",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "description": "Projektnummer, t.ex. \"100\" eller \"P-12\" (bokstäver, siffror, punkt, bindestreck och understreck, högst 40 tecken).",
+              "title": "Number",
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Valfri. Samma nyckel inom ett dygn ger samma svar i stället för att anropet körs igen."
+          }
+        ]
+      }
+    },
+    "/api/v1/tools/upsert_project": {
+      "post": {
+        "operationId": "tool_upsert_project",
+        "tags": [
+          "Verktyg (som MCP)"
+        ],
+        "summary": "Skapa eller ändra projekt",
+        "description": "Lägger upp ett projekt eller ändrar ett befintligt (namn, eller avslutat/öppet). Ett avslutat projekt går inte att bokföra på, men finns kvar i rapporterna. Projekt används på verifikatrader (project) och ger resultat per projekt i list_projects. Fråga användaren om nummer och namn, hitta inte på dem. Argument: orgnr, number; name krävs för ett nytt projekt; valfritt active. Kräver behörigheten book.",
+        "x-kvickd-read-only": false,
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Valfri. Samma nyckel inom ett dygn ger samma svar i stället för att anropet körs igen."
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "orgnr": {
+                    "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+                    "title": "Orgnr",
+                    "type": "string"
+                  },
+                  "number": {
+                    "description": "Projektnummer, t.ex. \"100\" eller \"P-12\" (bokstäver, siffror, punkt, bindestreck och understreck, högst 40 tecken).",
+                    "title": "Number",
+                    "type": "string"
+                  },
+                  "name": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Projektets namn.",
+                    "title": "Name"
+                  },
+                  "active": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "false avslutar projektet, true öppnar det igen.",
+                    "title": "Active"
+                  }
+                },
+                "required": [
+                  "orgnr",
+                  "number"
+                ],
+                "title": "upsert_projectArguments",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/companies/{orgnr}/voucher-series/{code}": {
+      "put": {
+        "operationId": "upsert_voucher_series",
+        "tags": [
+          "Bokföring och huvudbok"
+        ],
+        "summary": "Skapa eller ändra verifikationsserie",
+        "description": "Lägger upp en egen verifikationsserie eller ändrar en befintlig. En ny serie får en kod på 1 till 4 tecken (bokstäver eller siffror) och ett namn. Kvickds serier (A, F, B, K, L, M) kan byta namn men inte inaktiveras; reset_label ger tillbaka Kvickds namn. En egen serie kan inaktiveras (active=false) så att den inte går att välja. Fråga användaren om kod och namn, hitta inte på dem. Argument: orgnr, code; label krävs för en ny serie; valfritt active, reset_label. Kräver behörigheten book.",
+        "x-kvickd-read-only": false,
+        "x-kvickd-mcp-tool": "upsert_voucher_series",
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "label": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Label"
+                  },
+                  "active": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Active"
+                  },
+                  "reset_label": {
+                    "default": false,
+                    "title": "Reset Label",
+                    "type": "boolean"
+                  }
+                },
+                "title": "upsert_voucher_seriesArguments",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "orgnr",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+              "title": "Orgnr",
+              "type": "string"
+            }
+          },
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Code",
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Valfri. Samma nyckel inom ett dygn ger samma svar i stället för att anropet körs igen."
+          }
+        ]
+      }
+    },
+    "/api/v1/tools/upsert_voucher_series": {
+      "post": {
+        "operationId": "tool_upsert_voucher_series",
+        "tags": [
+          "Verktyg (som MCP)"
+        ],
+        "summary": "Skapa eller ändra verifikationsserie",
+        "description": "Lägger upp en egen verifikationsserie eller ändrar en befintlig. En ny serie får en kod på 1 till 4 tecken (bokstäver eller siffror) och ett namn. Kvickds serier (A, F, B, K, L, M) kan byta namn men inte inaktiveras; reset_label ger tillbaka Kvickds namn. En egen serie kan inaktiveras (active=false) så att den inte går att välja. Fråga användaren om kod och namn, hitta inte på dem. Argument: orgnr, code; label krävs för en ny serie; valfritt active, reset_label. Kräver behörigheten book.",
+        "x-kvickd-read-only": false,
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Valfri. Samma nyckel inom ett dygn ger samma svar i stället för att anropet körs igen."
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "orgnr": {
+                    "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+                    "title": "Orgnr",
+                    "type": "string"
+                  },
+                  "code": {
+                    "title": "Code",
+                    "type": "string"
+                  },
+                  "label": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Label"
+                  },
+                  "active": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Active"
+                  },
+                  "reset_label": {
+                    "default": false,
+                    "title": "Reset Label",
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "orgnr",
+                  "code"
+                ],
+                "title": "upsert_voucher_seriesArguments",
                 "type": "object"
               }
             }
