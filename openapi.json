@@ -37,6 +37,9 @@
       "name": "Tidrapportering"
     },
     {
+      "name": "Lön"
+    },
+    {
       "name": "Underlag, inkorg och dokument"
     },
     {
@@ -53,9 +56,6 @@
     },
     {
       "name": "Leverantörsfakturor"
-    },
-    {
-      "name": "Lön"
     },
     {
       "name": "ROT och RUT"
@@ -2669,6 +2669,431 @@
                   "hours"
                 ],
                 "title": "add_time_entryArguments",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/companies/{orgnr}/vacation/entries": {
+      "post": {
+        "operationId": "add_vacation_entry",
+        "tags": [
+          "Lön"
+        ],
+        "summary": "Lägg in i semesterregistret",
+        "description": "Lägger in en rad i semesterregistret för en anställd. kind: uttag (uttagna dagar, date = första dagen), franvaro (frånvaro utan lön som inte är semesterlönegrundande, under intjänandeåret), ingaende (betalda dagar kvar vid semesterårets första dag, vid start i Kvickd), sparade (sparade dagar vid ett datum), utbetald (dagar som betalats ut i pengar) eller justering (+ eller -). days: antal dagar, t.ex. 5 eller 0.5. Valfritt day_value_ore (värdet per dag för ingående eller sparade dagar) och note. Uttagna dagar ger lönearterna för semestern i lönekörningen: hämta dem med get_vacation och payroll_month och lägg dem i components i calc_payroll. Kräver behörigheten payroll.",
+        "x-kvickd-read-only": false,
+        "x-kvickd-mcp-tool": "add_vacation_entry",
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "employee_id": {
+                    "title": "Employee Id",
+                    "type": "integer"
+                  },
+                  "kind": {
+                    "title": "Kind",
+                    "type": "string"
+                  },
+                  "date": {
+                    "title": "Date",
+                    "type": "string"
+                  },
+                  "days": {
+                    "title": "Days",
+                    "type": "number"
+                  },
+                  "day_value_ore": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Day Value Ore"
+                  },
+                  "note": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Note"
+                  }
+                },
+                "required": [
+                  "employee_id",
+                  "kind",
+                  "date",
+                  "days"
+                ],
+                "title": "add_vacation_entryArguments",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "orgnr",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+              "title": "Orgnr",
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Valfri. Samma nyckel inom ett dygn ger samma svar i stället för att anropet körs igen."
+          }
+        ]
+      }
+    },
+    "/api/v1/tools/add_vacation_entry": {
+      "post": {
+        "operationId": "tool_add_vacation_entry",
+        "tags": [
+          "Verktyg (som MCP)"
+        ],
+        "summary": "Lägg in i semesterregistret",
+        "description": "Lägger in en rad i semesterregistret för en anställd. kind: uttag (uttagna dagar, date = första dagen), franvaro (frånvaro utan lön som inte är semesterlönegrundande, under intjänandeåret), ingaende (betalda dagar kvar vid semesterårets första dag, vid start i Kvickd), sparade (sparade dagar vid ett datum), utbetald (dagar som betalats ut i pengar) eller justering (+ eller -). days: antal dagar, t.ex. 5 eller 0.5. Valfritt day_value_ore (värdet per dag för ingående eller sparade dagar) och note. Uttagna dagar ger lönearterna för semestern i lönekörningen: hämta dem med get_vacation och payroll_month och lägg dem i components i calc_payroll. Kräver behörigheten payroll.",
+        "x-kvickd-read-only": false,
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Valfri. Samma nyckel inom ett dygn ger samma svar i stället för att anropet körs igen."
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "orgnr": {
+                    "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+                    "title": "Orgnr",
+                    "type": "string"
+                  },
+                  "employee_id": {
+                    "title": "Employee Id",
+                    "type": "integer"
+                  },
+                  "kind": {
+                    "title": "Kind",
+                    "type": "string"
+                  },
+                  "date": {
+                    "title": "Date",
+                    "type": "string"
+                  },
+                  "days": {
+                    "title": "Days",
+                    "type": "number"
+                  },
+                  "day_value_ore": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Day Value Ore"
+                  },
+                  "note": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Note"
+                  }
+                },
+                "required": [
+                  "orgnr",
+                  "employee_id",
+                  "kind",
+                  "date",
+                  "days"
+                ],
+                "title": "add_vacation_entryArguments",
                 "type": "object"
               }
             }
@@ -6085,6 +6510,726 @@
         }
       }
     },
+    "/api/v1/companies/{orgnr}/vacation/liability/book": {
+      "post": {
+        "operationId": "book_vacation_liability",
+        "tags": [
+          "Lön"
+        ],
+        "summary": "Bokför semesterlöneskuld",
+        "description": "Bokför semesterlöneskulden per ett datum (normalt räkenskapsårets sista dag): skillnaden mot det som står på 2920 (Upplupna semesterlöner) och 2941 (Beräknade upplupna lagstadgade sociala avgifter), mot 7290 och 7519. Beloppen räknar Kvickd fram ur semesterregistret och lönerna, se get_vacation (to_book_ore och to_book_social_ore). Fyller också bokslutets avstämning av semesterlöneskulden. Kräver behörigheterna payroll och book. Argument: orgnr, date.",
+        "x-kvickd-read-only": false,
+        "x-kvickd-mcp-tool": "book_vacation_liability",
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "date": {
+                    "title": "Date",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "date"
+                ],
+                "title": "book_vacation_liabilityArguments",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "orgnr",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+              "title": "Orgnr",
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Valfri. Samma nyckel inom ett dygn ger samma svar i stället för att anropet körs igen."
+          }
+        ]
+      }
+    },
+    "/api/v1/tools/book_vacation_liability": {
+      "post": {
+        "operationId": "tool_book_vacation_liability",
+        "tags": [
+          "Verktyg (som MCP)"
+        ],
+        "summary": "Bokför semesterlöneskuld",
+        "description": "Bokför semesterlöneskulden per ett datum (normalt räkenskapsårets sista dag): skillnaden mot det som står på 2920 (Upplupna semesterlöner) och 2941 (Beräknade upplupna lagstadgade sociala avgifter), mot 7290 och 7519. Beloppen räknar Kvickd fram ur semesterregistret och lönerna, se get_vacation (to_book_ore och to_book_social_ore). Fyller också bokslutets avstämning av semesterlöneskulden. Kräver behörigheterna payroll och book. Argument: orgnr, date.",
+        "x-kvickd-read-only": false,
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Valfri. Samma nyckel inom ett dygn ger samma svar i stället för att anropet körs igen."
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "orgnr": {
+                    "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+                    "title": "Orgnr",
+                    "type": "string"
+                  },
+                  "date": {
+                    "title": "Date",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "orgnr",
+                  "date"
+                ],
+                "title": "book_vacation_liabilityArguments",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/companies/{orgnr}/vat-returns/{key}/vmb/book": {
+      "post": {
+        "operationId": "book_vmb_vat",
+        "tags": [
+          "Moms"
+        ],
+        "summary": "Bokför moms på vinstmarginalen",
+        "description": "Bokför momsen på periodens vinstmarginal med förenklad VMB (debet VMB-försäljningskontot, kredit utgående moms 2611/2621/2631), daterat periodens sista dag. Har något ändrats sedan den bokfördes bokförs bara skillnaden. Beloppen räknar Kvickd fram, se get_vat_return (vmb.to_book_ore och vmb.status: saknas, andrad eller ok). Gör det före approve_and_book_vat, som annars nekas. Kräver scope book. Argument: orgnr, key (periodnyckel); valfritt year.",
+        "x-kvickd-read-only": false,
+        "x-kvickd-mcp-tool": "book_vmb_vat",
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "year": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Year"
+                  }
+                },
+                "title": "book_vmb_vatArguments",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "orgnr",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+              "title": "Orgnr",
+              "type": "string"
+            }
+          },
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Valfri. Samma nyckel inom ett dygn ger samma svar i stället för att anropet körs igen."
+          }
+        ]
+      }
+    },
+    "/api/v1/tools/book_vmb_vat": {
+      "post": {
+        "operationId": "tool_book_vmb_vat",
+        "tags": [
+          "Verktyg (som MCP)"
+        ],
+        "summary": "Bokför moms på vinstmarginalen",
+        "description": "Bokför momsen på periodens vinstmarginal med förenklad VMB (debet VMB-försäljningskontot, kredit utgående moms 2611/2621/2631), daterat periodens sista dag. Har något ändrats sedan den bokfördes bokförs bara skillnaden. Beloppen räknar Kvickd fram, se get_vat_return (vmb.to_book_ore och vmb.status: saknas, andrad eller ok). Gör det före approve_and_book_vat, som annars nekas. Kräver scope book. Argument: orgnr, key (periodnyckel); valfritt year.",
+        "x-kvickd-read-only": false,
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Valfri. Samma nyckel inom ett dygn ger samma svar i stället för att anropet körs igen."
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "orgnr": {
+                    "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+                    "title": "Orgnr",
+                    "type": "string"
+                  },
+                  "key": {
+                    "title": "Key",
+                    "type": "string"
+                  },
+                  "year": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Year"
+                  }
+                },
+                "required": [
+                  "orgnr",
+                  "key"
+                ],
+                "title": "book_vmb_vatArguments",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/companies/{orgnr}/vouchers/with-basis": {
       "post": {
         "operationId": "book_voucher",
@@ -7102,7 +8247,7 @@
           "Lön"
         ],
         "summary": "Förhandsberäkna lön",
-        "description": "Förhandsberäkna en lönekörning (skatt + arbetsgivaravgift) UTAN att bokföra. Scope payroll. Argument: orgnr, year, month, pay_date (YYYY-MM-DD), entries ([{employee_id, gross_cash_ore, benefit_ore?, extra_tax_ore?, components?}]); extra_tax_ore justerar skatteavdraget (+extra skatt / −jämkning). components = lönearter [{kind, description?, amount_ore, category?}], kind ∈ LON|SEMESTER|OVERTID|SJUKLON|OB|SJUKAVDRAG|BRUTTOAVDRAG|FORMAN|UTLAGG|TRAKTAMENTE|MILERSATTNING|NETTOAVDRAG (positiva belopp; arten styr tecknet). TRAKTAMENTE och MILERSATTNING (tjänsteresa inom Sverige) delas mot Skatteverkets schablon för resans år: det som ryms är skattefritt (bolagets konton, standard 7321 och 7331, och kryss i ruta 051 respektive 050), det som överstiger blir lön med skatt och arbetsgivaravgift (ruta 011), och warnings visar uträkningen. TRAKTAMENTE: full_days, half_days, nights (utan betald logi), meals och half_day_meals ({breakfast, lunch, dinner} som arbetsgivaren betalat), long_stay (none, over_3_months, over_2_years) och trip_year (standard: körningens år). MILERSATTNING: mil och vehicle (egen_bil, formansbil, formansbil_el); för förmånsbil krävs fuel_paid_by_employee=true, annars blir allt lön. Utan antal dagar eller mil blir hela beloppet skattefritt med en varning. För FORMAN anger category förmånstypen, som styr rutan i arbetsgivardeklarationen: ovrig (012, standard), bil (013), drivmedel (018), bostad_smahus eller bostad_ejsmahus (värdet i 012 och kryss i 041 respektive 043). Valfritt note. Arbetsgivaravgiften åldersjusteras ur personnumret per pay_date (född 1937 eller tidigare 0 %, fyllt 67 vid årets ingång 10,21 %, unga 20,81 % upp till 25 000 kr i månaden april 2026 till september 2027, annars 31,42 %); employer_fee_note per rad förklarar, och notes listar anställda vars födelsedatum inte gick att läsa ut (full avgift används). warnings listar det som bör ses över men inte stoppar körningen: skattekolumn 3 för den som fyllt 66 vid årets ingång, utbetalningskonto som saknas och utlägg. Utlägg (UTLAGG) bokförs mot bolagets konto för utlägg (standard 2890, se get_payroll_accounts); kvittot bokförs för sig med kostnad och ingående moms mot samma konto så att det nollas. En anställd med skatteavdrag i procent (jämkning, upsert_employee) får det i stället för tabellen. Personnummer visas maskerade (ÅÅÅÅMMDD-XXXX); saknas ett personnummer läggs det in av användaren i Kvickd under Lön > Anställda.",
+        "description": "Förhandsberäkna en lönekörning (skatt + arbetsgivaravgift) UTAN att bokföra. Scope payroll. Argument: orgnr, year, month, pay_date (YYYY-MM-DD), entries ([{employee_id, gross_cash_ore, benefit_ore?, extra_tax_ore?, components?}]); extra_tax_ore justerar skatteavdraget (+extra skatt / −jämkning). components = lönearter [{kind, description?, amount_ore, category?}], kind ∈ LON|SEMESTER|OVERTID|SJUKLON|OB|SJUKAVDRAG|BRUTTOAVDRAG|FORMAN|UTLAGG|TRAKTAMENTE|MILERSATTNING|NETTOAVDRAG (positiva belopp; arten styr tecknet). TRAKTAMENTE och MILERSATTNING (tjänsteresa inom Sverige) delas mot Skatteverkets schablon för resans år: det som ryms är skattefritt (bolagets konton, standard 7321 och 7331, och kryss i ruta 051 respektive 050), det som överstiger blir lön med skatt och arbetsgivaravgift (ruta 011), och warnings visar uträkningen. TRAKTAMENTE: full_days, half_days, nights (utan betald logi), meals och half_day_meals ({breakfast, lunch, dinner} som arbetsgivaren betalat), long_stay (none, over_3_months, over_2_years) och trip_year (standard: körningens år). MILERSATTNING: mil och vehicle (egen_bil, formansbil, formansbil_el); för förmånsbil krävs fuel_paid_by_employee=true, annars blir allt lön. Utan antal dagar eller mil blir hela beloppet skattefritt med en varning. För FORMAN anger category förmånstypen, som styr rutan i arbetsgivardeklarationen: ovrig (012, standard), bil (013), drivmedel (018), bostad_smahus eller bostad_ejsmahus (värdet i 012 och kryss i 041 respektive 043). Valfritt note. Arbetsgivaravgiften åldersjusteras ur personnumret per pay_date (född 1937 eller tidigare 0 %, fyllt 67 vid årets ingång 10,21 %, unga 20,81 % upp till 25 000 kr i månaden april 2026 till september 2027, annars 31,42 %); employer_fee_note per rad förklarar, och notes listar anställda vars födelsedatum inte gick att läsa ut (full avgift används). warnings listar det som bör ses över men inte stoppar körningen: skattekolumn 3 för den som fyllt 66 vid årets ingång, utbetalningskonto som saknas och utlägg. Utlägg (UTLAGG) bokförs mot bolagets konto för utlägg (standard 2890, se get_payroll_accounts); kvittot bokförs för sig med kostnad och ingående moms mot samma konto så att det nollas. En anställd med skatteavdrag i procent (jämkning, upsert_employee) får det i stället för tabellen. Personnummer visas maskerade (ÅÅÅÅMMDD-XXXX); saknas ett personnummer läggs det in av användaren i Kvickd under Lön > Anställda. Semester: har en anställd uttagna dagar i semesterregistret under månaden, hämta lönearterna (semestertillägg, semesterlön, semesteravdrag) med get_vacation och payroll_month och lägg dem i components; saknas de visar warnings det. ",
         "x-kvickd-read-only": true,
         "x-kvickd-mcp-tool": "calc_payroll",
         "responses": {
@@ -7296,7 +8441,7 @@
           "Verktyg (som MCP)"
         ],
         "summary": "Förhandsberäkna lön",
-        "description": "Förhandsberäkna en lönekörning (skatt + arbetsgivaravgift) UTAN att bokföra. Scope payroll. Argument: orgnr, year, month, pay_date (YYYY-MM-DD), entries ([{employee_id, gross_cash_ore, benefit_ore?, extra_tax_ore?, components?}]); extra_tax_ore justerar skatteavdraget (+extra skatt / −jämkning). components = lönearter [{kind, description?, amount_ore, category?}], kind ∈ LON|SEMESTER|OVERTID|SJUKLON|OB|SJUKAVDRAG|BRUTTOAVDRAG|FORMAN|UTLAGG|TRAKTAMENTE|MILERSATTNING|NETTOAVDRAG (positiva belopp; arten styr tecknet). TRAKTAMENTE och MILERSATTNING (tjänsteresa inom Sverige) delas mot Skatteverkets schablon för resans år: det som ryms är skattefritt (bolagets konton, standard 7321 och 7331, och kryss i ruta 051 respektive 050), det som överstiger blir lön med skatt och arbetsgivaravgift (ruta 011), och warnings visar uträkningen. TRAKTAMENTE: full_days, half_days, nights (utan betald logi), meals och half_day_meals ({breakfast, lunch, dinner} som arbetsgivaren betalat), long_stay (none, over_3_months, over_2_years) och trip_year (standard: körningens år). MILERSATTNING: mil och vehicle (egen_bil, formansbil, formansbil_el); för förmånsbil krävs fuel_paid_by_employee=true, annars blir allt lön. Utan antal dagar eller mil blir hela beloppet skattefritt med en varning. För FORMAN anger category förmånstypen, som styr rutan i arbetsgivardeklarationen: ovrig (012, standard), bil (013), drivmedel (018), bostad_smahus eller bostad_ejsmahus (värdet i 012 och kryss i 041 respektive 043). Valfritt note. Arbetsgivaravgiften åldersjusteras ur personnumret per pay_date (född 1937 eller tidigare 0 %, fyllt 67 vid årets ingång 10,21 %, unga 20,81 % upp till 25 000 kr i månaden april 2026 till september 2027, annars 31,42 %); employer_fee_note per rad förklarar, och notes listar anställda vars födelsedatum inte gick att läsa ut (full avgift används). warnings listar det som bör ses över men inte stoppar körningen: skattekolumn 3 för den som fyllt 66 vid årets ingång, utbetalningskonto som saknas och utlägg. Utlägg (UTLAGG) bokförs mot bolagets konto för utlägg (standard 2890, se get_payroll_accounts); kvittot bokförs för sig med kostnad och ingående moms mot samma konto så att det nollas. En anställd med skatteavdrag i procent (jämkning, upsert_employee) får det i stället för tabellen. Personnummer visas maskerade (ÅÅÅÅMMDD-XXXX); saknas ett personnummer läggs det in av användaren i Kvickd under Lön > Anställda.",
+        "description": "Förhandsberäkna en lönekörning (skatt + arbetsgivaravgift) UTAN att bokföra. Scope payroll. Argument: orgnr, year, month, pay_date (YYYY-MM-DD), entries ([{employee_id, gross_cash_ore, benefit_ore?, extra_tax_ore?, components?}]); extra_tax_ore justerar skatteavdraget (+extra skatt / −jämkning). components = lönearter [{kind, description?, amount_ore, category?}], kind ∈ LON|SEMESTER|OVERTID|SJUKLON|OB|SJUKAVDRAG|BRUTTOAVDRAG|FORMAN|UTLAGG|TRAKTAMENTE|MILERSATTNING|NETTOAVDRAG (positiva belopp; arten styr tecknet). TRAKTAMENTE och MILERSATTNING (tjänsteresa inom Sverige) delas mot Skatteverkets schablon för resans år: det som ryms är skattefritt (bolagets konton, standard 7321 och 7331, och kryss i ruta 051 respektive 050), det som överstiger blir lön med skatt och arbetsgivaravgift (ruta 011), och warnings visar uträkningen. TRAKTAMENTE: full_days, half_days, nights (utan betald logi), meals och half_day_meals ({breakfast, lunch, dinner} som arbetsgivaren betalat), long_stay (none, over_3_months, over_2_years) och trip_year (standard: körningens år). MILERSATTNING: mil och vehicle (egen_bil, formansbil, formansbil_el); för förmånsbil krävs fuel_paid_by_employee=true, annars blir allt lön. Utan antal dagar eller mil blir hela beloppet skattefritt med en varning. För FORMAN anger category förmånstypen, som styr rutan i arbetsgivardeklarationen: ovrig (012, standard), bil (013), drivmedel (018), bostad_smahus eller bostad_ejsmahus (värdet i 012 och kryss i 041 respektive 043). Valfritt note. Arbetsgivaravgiften åldersjusteras ur personnumret per pay_date (född 1937 eller tidigare 0 %, fyllt 67 vid årets ingång 10,21 %, unga 20,81 % upp till 25 000 kr i månaden april 2026 till september 2027, annars 31,42 %); employer_fee_note per rad förklarar, och notes listar anställda vars födelsedatum inte gick att läsa ut (full avgift används). warnings listar det som bör ses över men inte stoppar körningen: skattekolumn 3 för den som fyllt 66 vid årets ingång, utbetalningskonto som saknas och utlägg. Utlägg (UTLAGG) bokförs mot bolagets konto för utlägg (standard 2890, se get_payroll_accounts); kvittot bokförs för sig med kostnad och ingående moms mot samma konto så att det nollas. En anställd med skatteavdrag i procent (jämkning, upsert_employee) får det i stället för tabellen. Personnummer visas maskerade (ÅÅÅÅMMDD-XXXX); saknas ett personnummer läggs det in av användaren i Kvickd under Lön > Anställda. Semester: har en anställd uttagna dagar i semesterregistret under månaden, hämta lönearterna (semestertillägg, semesterlön, semesteravdrag) med get_vacation och payroll_month och lägg dem i components; saknas de visar warnings det. ",
         "x-kvickd-read-only": true,
         "parameters": [],
         "requestBody": {
@@ -20014,6 +21159,342 @@
         }
       }
     },
+    "/api/v1/companies/{orgnr}/vacation/entries/{entry_id}": {
+      "delete": {
+        "operationId": "delete_vacation_entry",
+        "tags": [
+          "Lön"
+        ],
+        "summary": "Ta bort rad i semesterregistret",
+        "description": "Tar bort en rad i semesterregistret (entry_id från get_vacation med employee_id). Kräver behörigheten payroll.",
+        "x-kvickd-read-only": false,
+        "x-kvickd-mcp-tool": "delete_vacation_entry",
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "orgnr",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+              "title": "Orgnr",
+              "type": "string"
+            }
+          },
+          {
+            "name": "entry_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Entry Id",
+              "type": "integer"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Valfri. Samma nyckel inom ett dygn ger samma svar i stället för att anropet körs igen."
+          }
+        ]
+      }
+    },
+    "/api/v1/tools/delete_vacation_entry": {
+      "post": {
+        "operationId": "tool_delete_vacation_entry",
+        "tags": [
+          "Verktyg (som MCP)"
+        ],
+        "summary": "Ta bort rad i semesterregistret",
+        "description": "Tar bort en rad i semesterregistret (entry_id från get_vacation med employee_id). Kräver behörigheten payroll.",
+        "x-kvickd-read-only": false,
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Valfri. Samma nyckel inom ett dygn ger samma svar i stället för att anropet körs igen."
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "orgnr": {
+                    "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+                    "title": "Orgnr",
+                    "type": "string"
+                  },
+                  "entry_id": {
+                    "title": "Entry Id",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "orgnr",
+                  "entry_id"
+                ],
+                "title": "delete_vacation_entryArguments",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/companies/{orgnr}/fixed-assets/{asset_id}/dispose": {
       "post": {
         "operationId": "dispose_fixed_asset",
@@ -22312,6 +23793,360 @@
                   "format"
                 ],
                 "title": "export_reportArguments",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/companies/{orgnr}/reports/sie": {
+      "get": {
+        "operationId": "export_sie",
+        "tags": [
+          "Rapporter"
+        ],
+        "summary": "Exportera SIE-fil",
+        "description": "Exporterar bokföringen som SIE4-fil (samma fil som Exportera SIE-fil i Kvickd), en fil per räkenskapsår, t.ex. för en egen säkerhetskopia. Använd när användaren vill ha själva SIE-filen; för rapporter som PDF eller Excel, använd export_report. years = räkenskapsår (året då räkenskapsåret slutar, t.ex. [2025, 2026]); all_years=true ger alla bolagets räkenskapsår (högst 10 per anrop); utan något av dem innevarande räkenskapsår. Returnerar per år filename, content_base64 (filen i cp437, SIE-formatet PC8), bytes, sha256 och kontrolluppgifter: antal verifikat och rader, debet och kredit i öre, första och sista verifikatdatum, obalanserade verifikat, ingående balansens summa och utgående balans plus resultat (båda ska vara 0), samt balanced. Kontrollera filen mot sha256 och uppgifterna i stället för att läsa den rad för rad. Personnummer i texter maskas (masked_texts anger hur många texter som ändrades); en omaskad fil hämtas i Kvickd. Över 3 MB per anrop via AI-kopplingen: hämta ett år i taget eller använd REST-API:t. Läser bara, ändrar inget. Kräver behörigheten view.",
+        "x-kvickd-read-only": true,
+        "x-kvickd-mcp-tool": "export_sie",
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "orgnr",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+              "title": "Orgnr",
+              "type": "string"
+            }
+          },
+          {
+            "name": "years",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Räkenskapsåren som ska exporteras, angivna som året då räkenskapsåret slutar, t.ex. [2025, 2026]. Utelämna för innevarande räkenskapsår.",
+              "title": "Years"
+            },
+            "description": "Räkenskapsåren som ska exporteras, angivna som året då räkenskapsåret slutar, t.ex. [2025, 2026]. Utelämna för innevarande räkenskapsår."
+          },
+          {
+            "name": "all_years",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "All Years",
+              "type": "boolean"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/tools/export_sie": {
+      "post": {
+        "operationId": "tool_export_sie",
+        "tags": [
+          "Verktyg (som MCP)"
+        ],
+        "summary": "Exportera SIE-fil",
+        "description": "Exporterar bokföringen som SIE4-fil (samma fil som Exportera SIE-fil i Kvickd), en fil per räkenskapsår, t.ex. för en egen säkerhetskopia. Använd när användaren vill ha själva SIE-filen; för rapporter som PDF eller Excel, använd export_report. years = räkenskapsår (året då räkenskapsåret slutar, t.ex. [2025, 2026]); all_years=true ger alla bolagets räkenskapsår (högst 10 per anrop); utan något av dem innevarande räkenskapsår. Returnerar per år filename, content_base64 (filen i cp437, SIE-formatet PC8), bytes, sha256 och kontrolluppgifter: antal verifikat och rader, debet och kredit i öre, första och sista verifikatdatum, obalanserade verifikat, ingående balansens summa och utgående balans plus resultat (båda ska vara 0), samt balanced. Kontrollera filen mot sha256 och uppgifterna i stället för att läsa den rad för rad. Personnummer i texter maskas (masked_texts anger hur många texter som ändrades); en omaskad fil hämtas i Kvickd. Över 3 MB per anrop via AI-kopplingen: hämta ett år i taget eller använd REST-API:t. Läser bara, ändrar inget. Kräver behörigheten view.",
+        "x-kvickd-read-only": true,
+        "parameters": [],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "orgnr": {
+                    "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+                    "title": "Orgnr",
+                    "type": "string"
+                  },
+                  "years": {
+                    "anyOf": [
+                      {
+                        "items": {
+                          "type": "integer"
+                        },
+                        "type": "array"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Räkenskapsåren som ska exporteras, angivna som året då räkenskapsåret slutar, t.ex. [2025, 2026]. Utelämna för innevarande räkenskapsår.",
+                    "title": "Years"
+                  },
+                  "all_years": {
+                    "default": false,
+                    "title": "All Years",
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "orgnr"
+                ],
+                "title": "export_sieArguments",
                 "type": "object"
               }
             }
@@ -30885,6 +32720,394 @@
         }
       }
     },
+    "/api/v1/companies/{orgnr}/vacation": {
+      "get": {
+        "operationId": "get_vacation",
+        "tags": [
+          "Lön"
+        ],
+        "summary": "Visa semester och semesterlöneskuld",
+        "description": "Semester per anställd: betalda dagar i semesteråret, uttagna, kvar, sparade och intjänade till nästa år, värdet per dag och semesterlöneskulden med arbetsgivaravgift, per datum (standard i dag), samt vad som står på 2920 och 2941. Med employee_id: den anställdas saldo och semesterregistrets rader. Med payroll_month (ÅÅÅÅ-MM): lönearterna för semester som tagits ut den månaden, per anställd, att lägga i components i calc_payroll och run_payroll (sammalöneregeln: semestertillägg; procentregeln: semesterlön och semesteravdrag för månadsavlönade). Semesterlagen: 25 dagar per semesterår (avtal kan ge fler), intjänade under intjänandeåret (standard: året 1 april-31 mars före semesteråret; bolaget kan tjäna in och ta ut samma år) i proportion till anställningstiden, avrundat uppåt. Sammalöneregeln (månadslön): lönen löper och semestertillägg 0,43 % av månadslönen per dag. Procentregeln: 12 % av intjänandeårets lön (utan semesterlön). Dagar anges i hela, halva eller kvarts dagar. Läser bara. Argument: orgnr; valfritt date (ÅÅÅÅ-MM-DD), employee_id, payroll_month.",
+        "x-kvickd-read-only": true,
+        "x-kvickd-mcp-tool": "get_vacation",
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "orgnr",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+              "title": "Orgnr",
+              "type": "string"
+            }
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Date"
+            }
+          },
+          {
+            "name": "employee_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Employee Id"
+            }
+          },
+          {
+            "name": "payroll_month",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Payroll Month"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/tools/get_vacation": {
+      "post": {
+        "operationId": "tool_get_vacation",
+        "tags": [
+          "Verktyg (som MCP)"
+        ],
+        "summary": "Visa semester och semesterlöneskuld",
+        "description": "Semester per anställd: betalda dagar i semesteråret, uttagna, kvar, sparade och intjänade till nästa år, värdet per dag och semesterlöneskulden med arbetsgivaravgift, per datum (standard i dag), samt vad som står på 2920 och 2941. Med employee_id: den anställdas saldo och semesterregistrets rader. Med payroll_month (ÅÅÅÅ-MM): lönearterna för semester som tagits ut den månaden, per anställd, att lägga i components i calc_payroll och run_payroll (sammalöneregeln: semestertillägg; procentregeln: semesterlön och semesteravdrag för månadsavlönade). Semesterlagen: 25 dagar per semesterår (avtal kan ge fler), intjänade under intjänandeåret (standard: året 1 april-31 mars före semesteråret; bolaget kan tjäna in och ta ut samma år) i proportion till anställningstiden, avrundat uppåt. Sammalöneregeln (månadslön): lönen löper och semestertillägg 0,43 % av månadslönen per dag. Procentregeln: 12 % av intjänandeårets lön (utan semesterlön). Dagar anges i hela, halva eller kvarts dagar. Läser bara. Argument: orgnr; valfritt date (ÅÅÅÅ-MM-DD), employee_id, payroll_month.",
+        "x-kvickd-read-only": true,
+        "parameters": [],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "orgnr": {
+                    "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+                    "title": "Orgnr",
+                    "type": "string"
+                  },
+                  "date": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Date"
+                  },
+                  "employee_id": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Employee Id"
+                  },
+                  "payroll_month": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Payroll Month"
+                  }
+                },
+                "required": [
+                  "orgnr"
+                ],
+                "title": "get_vacationArguments",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/companies/{orgnr}/vat-returns/{key}": {
       "get": {
         "operationId": "get_vat_return",
@@ -31100,6 +33323,511 @@
                   "key"
                 ],
                 "title": "get_vat_returnArguments",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/companies/{orgnr}/vmb-settings": {
+      "get": {
+        "operationId": "get_vmb_settings",
+        "tags": [
+          "Moms"
+        ],
+        "summary": "Visa förenklad VMB",
+        "description": "Visar om bolaget har förenklad VMB, från och till vilken dag, och momssatsen per VMB-konto. Förenklad VMB (vinstmarginalbeskattning, Skatteverket): marginalen är periodens försäljning minus periodens inköp på VMB-kontona (t.ex. 3211 och 4211, försäljningen bokförd med moms utan uppdelning); är inköpen större förs underskottet över till nästa period. Varje momssats räknas för sig. Momsen är rate/(100+rate) av marginalen (20 % vid 25 %) och underlaget går i ruta 07. Avräkningen per period (underskott in och ut, moms att bokföra) står i get_vat_return under vmb. Läser bara. Argument: orgnr.",
+        "x-kvickd-read-only": true,
+        "x-kvickd-mcp-tool": "get_vmb_settings",
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "orgnr",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+              "title": "Orgnr",
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "put": {
+        "operationId": "set_vmb_settings",
+        "tags": [
+          "Moms"
+        ],
+        "summary": "Ändra förenklad VMB",
+        "description": "Slår på, ändrar eller avslutar förenklad VMB för bolaget. Förenklad VMB (vinstmarginalbeskattning, Skatteverket): marginalen är periodens försäljning minus periodens inköp på VMB-kontona (t.ex. 3211 och 4211, försäljningen bokförd med moms utan uppdelning); är inköpen större förs underskottet över till nästa period. Varje momssats räknas för sig. Momsen är rate/(100+rate) av marginalen (20 % vid 25 %) och underlaget går i ruta 07. simplified_from = första dagen i den momsperiod då den börjar gälla (ÅÅÅÅ-MM-DD); simplified_to = sista dagen i en momsperiod då den slutar gälla (utelämna = tills vidare); rates = momssats per VMB-konto, t.ex. {\"3213\": 6} (konton som saknas räknas med 25 %). simplified_from=null slår av helt, vilket nekas när VMB-moms redan har bokförts (ange då simplified_to). Fråga användaren innan du slår på: det gäller bara när priset per vara inte är känt (t.ex. inköp i klump som dödsbon), inte motorfordon. Kräver behörigheten manage_vat.",
+        "x-kvickd-read-only": false,
+        "x-kvickd-mcp-tool": "set_vmb_settings",
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "simplified_from": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Simplified From"
+                  },
+                  "simplified_to": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Simplified To"
+                  },
+                  "rates": {
+                    "anyOf": [
+                      {
+                        "additionalProperties": true,
+                        "type": "object"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Rates"
+                  }
+                },
+                "title": "set_vmb_settingsArguments",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "orgnr",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+              "title": "Orgnr",
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Valfri. Samma nyckel inom ett dygn ger samma svar i stället för att anropet körs igen."
+          }
+        ]
+      }
+    },
+    "/api/v1/tools/get_vmb_settings": {
+      "post": {
+        "operationId": "tool_get_vmb_settings",
+        "tags": [
+          "Verktyg (som MCP)"
+        ],
+        "summary": "Visa förenklad VMB",
+        "description": "Visar om bolaget har förenklad VMB, från och till vilken dag, och momssatsen per VMB-konto. Förenklad VMB (vinstmarginalbeskattning, Skatteverket): marginalen är periodens försäljning minus periodens inköp på VMB-kontona (t.ex. 3211 och 4211, försäljningen bokförd med moms utan uppdelning); är inköpen större förs underskottet över till nästa period. Varje momssats räknas för sig. Momsen är rate/(100+rate) av marginalen (20 % vid 25 %) och underlaget går i ruta 07. Avräkningen per period (underskott in och ut, moms att bokföra) står i get_vat_return under vmb. Läser bara. Argument: orgnr.",
+        "x-kvickd-read-only": true,
+        "parameters": [],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "orgnr": {
+                    "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+                    "title": "Orgnr",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "orgnr"
+                ],
+                "title": "get_vmb_settingsArguments",
                 "type": "object"
               }
             }
@@ -39706,7 +42434,7 @@
           "Lön"
         ],
         "summary": "Kör lön",
-        "description": "Bokför en lönekörning (skapar PayrollRun och bokför löneverifikatet, serie L, i huvudboken). Beloppen räknas deterministiskt av koden. Kräver scope payroll. Ett bokföringstak kan valfritt sättas på nyckeln (0/tomt = ingen gräns); körningar vars totalkostnad överstiger ett satt tak avvisas. Argument: orgnr, year, month, pay_date, entries ([{employee_id, gross_cash_ore, benefit_ore?, extra_tax_ore?, components?, time_entry_ids?}]); components = lönearter (semester, övertid, sjuklön, sjukavdrag, förmån, utlägg, traktamente, milersättning, nettoavdrag; kind som i calc_payroll), med category för förmånstypen på FORMAN. time_entry_ids = attesterade tidposter som lönen bygger på (från get_payroll_time_basis); de märks som utbetalda och släpps om körningen backas. Valfritt note, net_pay_account (konto nettolönen krediteras, default 1930; löneskuldkonto om ej betald). Har månaden redan en bokförd lön, eller är körningen en exakt dubblett (samma period/datum och identiska rader), blockeras den; sätt allow_duplicate=true för att medvetet bokföra ytterligare en (t.ex. extra utbetalning). Svaret har warnings som calc_payroll (visa dem för användaren); lönebeskeden sparas som underlag på löneverifikatet. draft=true sparar körningen som utkast i stället: inget bokförs, den räknas inte i arbetsgivardeklarationen, och en människa godkänner den i Kvickd under Lön (då bokförs den med samma belopp). Använd när användaren vill granska lönen innan den bokförs. replace_run_id = ett väntande utkast som ska ersättas (t.ex. när ett utlägg kommit in sent): utkastet får de nya raderna men behåller sitt run_id och sin anteckning (om ingen ny note anges); med draft=true förblir det ett utkast, med draft=false bokförs det direkt. Ett nytt run_payroll utan replace_run_id skapar i stället ett utkast till för perioden. Ett utkast tas bort med delete_payroll_draft. Även ett utkast kräver att de anställda har personnummer (arbetsgivaravgiften beror på åldern); saknas det läggs det in av användaren i Kvickd under Lön > Anställda. Kontona följer bolagets val (get_payroll_accounts) och den anställdas lönekonto.",
+        "description": "Bokför en lönekörning (skapar PayrollRun och bokför löneverifikatet, serie L, i huvudboken). Beloppen räknas deterministiskt av koden. Kräver scope payroll. Ett bokföringstak kan valfritt sättas på nyckeln (0/tomt = ingen gräns); körningar vars totalkostnad överstiger ett satt tak avvisas. Argument: orgnr, year, month, pay_date, entries ([{employee_id, gross_cash_ore, benefit_ore?, extra_tax_ore?, components?, time_entry_ids?}]); components = lönearter (semester, övertid, sjuklön, sjukavdrag, förmån, utlägg, traktamente, milersättning, nettoavdrag; kind som i calc_payroll), med category för förmånstypen på FORMAN. time_entry_ids = attesterade tidposter som lönen bygger på (från get_payroll_time_basis); de märks som utbetalda och släpps om körningen backas. Valfritt note, net_pay_account (konto nettolönen krediteras, default 1930; löneskuldkonto om ej betald). Har månaden redan en bokförd lön, eller är körningen en exakt dubblett (samma period/datum och identiska rader), blockeras den; sätt allow_duplicate=true för att medvetet bokföra ytterligare en (t.ex. extra utbetalning). Svaret har warnings som calc_payroll (visa dem för användaren); lönebeskeden sparas som underlag på löneverifikatet. draft=true sparar körningen som utkast i stället: inget bokförs, den räknas inte i arbetsgivardeklarationen, och en människa godkänner den i Kvickd under Lön (då bokförs den med samma belopp). Använd när användaren vill granska lönen innan den bokförs. replace_run_id = ett väntande utkast som ska ersättas (t.ex. när ett utlägg kommit in sent): utkastet får de nya raderna men behåller sitt run_id och sin anteckning (om ingen ny note anges); med draft=true förblir det ett utkast, med draft=false bokförs det direkt. Ett nytt run_payroll utan replace_run_id skapar i stället ett utkast till för perioden. Ett utkast tas bort med delete_payroll_draft. Även ett utkast kräver att de anställda har personnummer (arbetsgivaravgiften beror på åldern); saknas det läggs det in av användaren i Kvickd under Lön > Anställda. Kontona följer bolagets val (get_payroll_accounts) och den anställdas lönekonto. Semester: har en anställd uttagna dagar i semesterregistret under månaden, hämta lönearterna (semestertillägg, semesterlön, semesteravdrag) med get_vacation och payroll_month och lägg dem i components; saknas de visar warnings det. ",
         "x-kvickd-read-only": false,
         "x-kvickd-mcp-tool": "run_payroll",
         "responses": {
@@ -57476,7 +60204,7 @@
           "Verktyg (som MCP)"
         ],
         "summary": "Kör lön",
-        "description": "Bokför en lönekörning (skapar PayrollRun och bokför löneverifikatet, serie L, i huvudboken). Beloppen räknas deterministiskt av koden. Kräver scope payroll. Ett bokföringstak kan valfritt sättas på nyckeln (0/tomt = ingen gräns); körningar vars totalkostnad överstiger ett satt tak avvisas. Argument: orgnr, year, month, pay_date, entries ([{employee_id, gross_cash_ore, benefit_ore?, extra_tax_ore?, components?, time_entry_ids?}]); components = lönearter (semester, övertid, sjuklön, sjukavdrag, förmån, utlägg, traktamente, milersättning, nettoavdrag; kind som i calc_payroll), med category för förmånstypen på FORMAN. time_entry_ids = attesterade tidposter som lönen bygger på (från get_payroll_time_basis); de märks som utbetalda och släpps om körningen backas. Valfritt note, net_pay_account (konto nettolönen krediteras, default 1930; löneskuldkonto om ej betald). Har månaden redan en bokförd lön, eller är körningen en exakt dubblett (samma period/datum och identiska rader), blockeras den; sätt allow_duplicate=true för att medvetet bokföra ytterligare en (t.ex. extra utbetalning). Svaret har warnings som calc_payroll (visa dem för användaren); lönebeskeden sparas som underlag på löneverifikatet. draft=true sparar körningen som utkast i stället: inget bokförs, den räknas inte i arbetsgivardeklarationen, och en människa godkänner den i Kvickd under Lön (då bokförs den med samma belopp). Använd när användaren vill granska lönen innan den bokförs. replace_run_id = ett väntande utkast som ska ersättas (t.ex. när ett utlägg kommit in sent): utkastet får de nya raderna men behåller sitt run_id och sin anteckning (om ingen ny note anges); med draft=true förblir det ett utkast, med draft=false bokförs det direkt. Ett nytt run_payroll utan replace_run_id skapar i stället ett utkast till för perioden. Ett utkast tas bort med delete_payroll_draft. Även ett utkast kräver att de anställda har personnummer (arbetsgivaravgiften beror på åldern); saknas det läggs det in av användaren i Kvickd under Lön > Anställda. Kontona följer bolagets val (get_payroll_accounts) och den anställdas lönekonto.",
+        "description": "Bokför en lönekörning (skapar PayrollRun och bokför löneverifikatet, serie L, i huvudboken). Beloppen räknas deterministiskt av koden. Kräver scope payroll. Ett bokföringstak kan valfritt sättas på nyckeln (0/tomt = ingen gräns); körningar vars totalkostnad överstiger ett satt tak avvisas. Argument: orgnr, year, month, pay_date, entries ([{employee_id, gross_cash_ore, benefit_ore?, extra_tax_ore?, components?, time_entry_ids?}]); components = lönearter (semester, övertid, sjuklön, sjukavdrag, förmån, utlägg, traktamente, milersättning, nettoavdrag; kind som i calc_payroll), med category för förmånstypen på FORMAN. time_entry_ids = attesterade tidposter som lönen bygger på (från get_payroll_time_basis); de märks som utbetalda och släpps om körningen backas. Valfritt note, net_pay_account (konto nettolönen krediteras, default 1930; löneskuldkonto om ej betald). Har månaden redan en bokförd lön, eller är körningen en exakt dubblett (samma period/datum och identiska rader), blockeras den; sätt allow_duplicate=true för att medvetet bokföra ytterligare en (t.ex. extra utbetalning). Svaret har warnings som calc_payroll (visa dem för användaren); lönebeskeden sparas som underlag på löneverifikatet. draft=true sparar körningen som utkast i stället: inget bokförs, den räknas inte i arbetsgivardeklarationen, och en människa godkänner den i Kvickd under Lön (då bokförs den med samma belopp). Använd när användaren vill granska lönen innan den bokförs. replace_run_id = ett väntande utkast som ska ersättas (t.ex. när ett utlägg kommit in sent): utkastet får de nya raderna men behåller sitt run_id och sin anteckning (om ingen ny note anges); med draft=true förblir det ett utkast, med draft=false bokförs det direkt. Ett nytt run_payroll utan replace_run_id skapar i stället ett utkast till för perioden. Ett utkast tas bort med delete_payroll_draft. Även ett utkast kräver att de anställda har personnummer (arbetsgivaravgiften beror på åldern); saknas det läggs det in av användaren i Kvickd under Lön > Anställda. Kontona följer bolagets val (get_payroll_accounts) och den anställdas lönekonto. Semester: har en anställd uttagna dagar i semesterregistret under månaden, hämta lönearterna (semestertillägg, semesterlön, semesteravdrag) med get_vacation och payroll_month och lägg dem i components; saknas de visar warnings det. ",
         "x-kvickd-read-only": false,
         "parameters": [
           {
@@ -59640,6 +62368,451 @@
         }
       }
     },
+    "/api/v1/companies/{orgnr}/vacation/employees/{employee_id}": {
+      "put": {
+        "operationId": "set_employee_vacation",
+        "tags": [
+          "Lön"
+        ],
+        "summary": "Ändra anställds semesteruppgifter",
+        "description": "Sätter semesteruppgifter för en anställd (bara medskickade fält): employment_start och employment_end (ÅÅÅÅ-MM-DD, styr intjänandet), rule (sammalon, procent, lopande = semesterersättning med varje lön, eller null = efter lönen) och days_per_year (enligt avtal, null = bolagets). Kräver behörigheten payroll.",
+        "x-kvickd-read-only": false,
+        "x-kvickd-mcp-tool": "set_employee_vacation",
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "employment_start": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Employment Start"
+                  },
+                  "employment_end": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Employment End"
+                  },
+                  "rule": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Rule"
+                  },
+                  "days_per_year": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Days Per Year"
+                  }
+                },
+                "title": "set_employee_vacationArguments",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "orgnr",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+              "title": "Orgnr",
+              "type": "string"
+            }
+          },
+          {
+            "name": "employee_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "title": "Employee Id",
+              "type": "integer"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Valfri. Samma nyckel inom ett dygn ger samma svar i stället för att anropet körs igen."
+          }
+        ]
+      }
+    },
+    "/api/v1/tools/set_employee_vacation": {
+      "post": {
+        "operationId": "tool_set_employee_vacation",
+        "tags": [
+          "Verktyg (som MCP)"
+        ],
+        "summary": "Ändra anställds semesteruppgifter",
+        "description": "Sätter semesteruppgifter för en anställd (bara medskickade fält): employment_start och employment_end (ÅÅÅÅ-MM-DD, styr intjänandet), rule (sammalon, procent, lopande = semesterersättning med varje lön, eller null = efter lönen) och days_per_year (enligt avtal, null = bolagets). Kräver behörigheten payroll.",
+        "x-kvickd-read-only": false,
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Valfri. Samma nyckel inom ett dygn ger samma svar i stället för att anropet körs igen."
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "orgnr": {
+                    "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+                    "title": "Orgnr",
+                    "type": "string"
+                  },
+                  "employee_id": {
+                    "title": "Employee Id",
+                    "type": "integer"
+                  },
+                  "employment_start": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Employment Start"
+                  },
+                  "employment_end": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Employment End"
+                  },
+                  "rule": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Rule"
+                  },
+                  "days_per_year": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Days Per Year"
+                  }
+                },
+                "required": [
+                  "orgnr",
+                  "employee_id"
+                ],
+                "title": "set_employee_vacationArguments",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/tools/set_ink4_inputs": {
       "post": {
         "operationId": "tool_set_ink4_inputs",
@@ -60910,6 +64083,688 @@
                   "balance_ore"
                 ],
                 "title": "set_tax_account_statementArguments",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/companies/{orgnr}/vacation/settings": {
+      "put": {
+        "operationId": "set_vacation_settings",
+        "tags": [
+          "Lön"
+        ],
+        "summary": "Ändra semesterinställning",
+        "description": "Ändrar bolagets semesterinställning (bara medskickade fält): year_start_month (semesteråret börjar den första i månaden, 4 = april enligt lagen), earning (foregaende = tjänas in året före, samma = samma år), days_per_year (minst 25), supplement_bp (semestertillägg i hundradels procent, minst 43 = 0,43 %), percent_bp (procentregeln, minst 1200 = 12 %), day_rate_bp (dagslön för månadsavlönade, 460 = 4,6 % av månadslönen). Fråga användaren: avtal kan ge mer än lagen. Kräver behörigheten payroll.",
+        "x-kvickd-read-only": false,
+        "x-kvickd-mcp-tool": "set_vacation_settings",
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "year_start_month": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Year Start Month"
+                  },
+                  "earning": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Earning"
+                  },
+                  "days_per_year": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Days Per Year"
+                  },
+                  "supplement_bp": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Supplement Bp"
+                  },
+                  "percent_bp": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Percent Bp"
+                  },
+                  "day_rate_bp": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Day Rate Bp"
+                  }
+                },
+                "title": "set_vacation_settingsArguments",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "orgnr",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+              "title": "Orgnr",
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Valfri. Samma nyckel inom ett dygn ger samma svar i stället för att anropet körs igen."
+          }
+        ]
+      }
+    },
+    "/api/v1/tools/set_vacation_settings": {
+      "post": {
+        "operationId": "tool_set_vacation_settings",
+        "tags": [
+          "Verktyg (som MCP)"
+        ],
+        "summary": "Ändra semesterinställning",
+        "description": "Ändrar bolagets semesterinställning (bara medskickade fält): year_start_month (semesteråret börjar den första i månaden, 4 = april enligt lagen), earning (foregaende = tjänas in året före, samma = samma år), days_per_year (minst 25), supplement_bp (semestertillägg i hundradels procent, minst 43 = 0,43 %), percent_bp (procentregeln, minst 1200 = 12 %), day_rate_bp (dagslön för månadsavlönade, 460 = 4,6 % av månadslönen). Fråga användaren: avtal kan ge mer än lagen. Kräver behörigheten payroll.",
+        "x-kvickd-read-only": false,
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Valfri. Samma nyckel inom ett dygn ger samma svar i stället för att anropet körs igen."
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "orgnr": {
+                    "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+                    "title": "Orgnr",
+                    "type": "string"
+                  },
+                  "year_start_month": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Year Start Month"
+                  },
+                  "earning": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Earning"
+                  },
+                  "days_per_year": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Days Per Year"
+                  },
+                  "supplement_bp": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Supplement Bp"
+                  },
+                  "percent_bp": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Percent Bp"
+                  },
+                  "day_rate_bp": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Day Rate Bp"
+                  }
+                },
+                "required": [
+                  "orgnr"
+                ],
+                "title": "set_vacation_settingsArguments",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verktygets svar",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Fel",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tools/set_vmb_settings": {
+      "post": {
+        "operationId": "tool_set_vmb_settings",
+        "tags": [
+          "Verktyg (som MCP)"
+        ],
+        "summary": "Ändra förenklad VMB",
+        "description": "Slår på, ändrar eller avslutar förenklad VMB för bolaget. Förenklad VMB (vinstmarginalbeskattning, Skatteverket): marginalen är periodens försäljning minus periodens inköp på VMB-kontona (t.ex. 3211 och 4211, försäljningen bokförd med moms utan uppdelning); är inköpen större förs underskottet över till nästa period. Varje momssats räknas för sig. Momsen är rate/(100+rate) av marginalen (20 % vid 25 %) och underlaget går i ruta 07. simplified_from = första dagen i den momsperiod då den börjar gälla (ÅÅÅÅ-MM-DD); simplified_to = sista dagen i en momsperiod då den slutar gälla (utelämna = tills vidare); rates = momssats per VMB-konto, t.ex. {\"3213\": 6} (konton som saknas räknas med 25 %). simplified_from=null slår av helt, vilket nekas när VMB-moms redan har bokförts (ange då simplified_to). Fråga användaren innan du slår på: det gäller bara när priset per vara inte är känt (t.ex. inköp i klump som dödsbon), inte motorfordon. Kräver behörigheten manage_vat.",
+        "x-kvickd-read-only": false,
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Valfri. Samma nyckel inom ett dygn ger samma svar i stället för att anropet körs igen."
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "orgnr": {
+                    "description": "Bolagets organisationsnummer, 10 siffror med eller utan bindestreck, t.ex. 559900-1004. Hämta med list_companies.",
+                    "title": "Orgnr",
+                    "type": "string"
+                  },
+                  "simplified_from": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Simplified From"
+                  },
+                  "simplified_to": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Simplified To"
+                  },
+                  "rates": {
+                    "anyOf": [
+                      {
+                        "additionalProperties": true,
+                        "type": "object"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "title": "Rates"
+                  }
+                },
+                "required": [
+                  "orgnr"
+                ],
+                "title": "set_vmb_settingsArguments",
                 "type": "object"
               }
             }
